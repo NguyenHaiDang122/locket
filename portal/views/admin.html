@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}} · DAG Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icon-locketgold.svg">
+  <link rel="stylesheet" href="/assets/portal.css?v=15">
+</head>
+<body class="admin-site">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon-locketgold.svg" alt="DAG">
+        <span>DAG <span>Admin</span></span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn ghost sm" href="/">Trang chủ</a>
+        <button id="btnAdminLogout" class="btn ghost sm hidden" type="button">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="adminLoginCard" class="card wrap-narrow reveal">
+      <h1 class="card-title">Đăng nhập Quản trị</h1>
+      <p class="card-sub">Quản lý tài khoản, đơn thanh toán và bảng giá.</p>
+      <div id="adminLoginMsg" class="alert hidden"></div>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminPassword">Mật khẩu Admin</label>
+          <input id="adminPassword" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn primary block" type="submit">Đăng nhập</button>
+      </form>
+    </section>
+
+    <section id="adminDash" class="hidden reveal">
+      <nav class="admin-sections" aria-label="Danh mục quản trị">{{navigation}}</nav>
+      <div class="admin-panel">
+        <h1 class="admin-title">{{title}}</h1>
+        {{content}}
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2027 DAG LocketGold · 5gdag.site · Hệ thống quản trị độc lập
+  </footer>
+  <script src="/assets/admin.js?v=14"></script>
+</body>
+</html>
+
+
+
+

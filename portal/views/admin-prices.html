@@ -1,0 +1,35 @@
+<section class="dash-card pricing-card">
+  <h2>Giá gói dịch vụ</h2>
+  <p class="dash-card-sub">Điều chỉnh mức giá hiển thị trên trang chủ và số tiền tạo mã VietQR.</p>
+  <div id="priceMsg" class="alert hidden" role="status"></div>
+  <form id="priceForm">
+    <div class="price-grid">
+      <div class="price-tier">
+        <span class="price-tier-tag">DÙNG THỬ</span>
+        <label class="price-tier-name" for="priceTrial7d">Dùng thử 7 ngày</label>
+        <div class="price-preview" id="previewTrial7d">0đ</div>
+        <input id="priceTrial7d" type="number" min="0" step="1000" required aria-describedby="previewTrial7d">
+        <p class="price-tier-note">Nhập 0đ để miễn phí hoặc từ 1.000đ trở lên (mỗi TK/Locket 1 lần).</p>
+      </div>
+
+      <div class="price-tier featured">
+        <span class="price-tier-tag">PHỔ BIẾN</span>
+        <label class="price-tier-name" for="priceMonths3">Gói 3 Tháng (90 ngày)</label>
+        <div class="price-preview" id="previewMonths3">29.000đ</div>
+        <input id="priceMonths3" type="number" min="1000" step="1000" required aria-describedby="previewMonths3">
+        <p class="price-tier-note">Nhập số tiền VNĐ (bước nhảy 1.000đ).</p>
+      </div>
+
+      <div class="price-tier">
+        <span class="price-tier-tag">CAO CẤP</span>
+        <label class="price-tier-name" for="priceLifetime">Gói Vĩnh viễn</label>
+        <div class="price-preview" id="previewLifetime">99.000đ</div>
+        <input id="priceLifetime" type="number" min="1000" step="1000" required aria-describedby="previewLifetime">
+        <p class="price-tier-note">Nhập số tiền VNĐ (bước nhảy 1.000đ).</p>
+      </div>
+    </div>
+    <div class="price-actions">
+      <button class="btn primary" type="submit">Lưu bảng giá</button>
+    </div>
+  </form>
+</section>

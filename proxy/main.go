@@ -161,7 +161,8 @@ func main() {
 		startedAt:     time.Now(),
 	}
 	if cfg.WardMode {
-		srv.ward.Start(5 * time.Minute)
+		setDynamicDoHDenyChecker(srv.ward.IsDeniedUserID)
+		srv.ward.Start(30 * time.Second)
 		logger.Info("ward dang bat — doi chieu username da duyet tu backend", "backend_url", cfg.WardBackendURL, "block_network", cfg.WardBlockNetwork)
 	}
 	srv.proxy = srv.newReverseProxy()

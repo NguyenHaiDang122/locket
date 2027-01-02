@@ -360,6 +360,14 @@ func TestDoHLegacyPlainPathOnDoHHost(t *testing.T) {
 	if rec2.Code != http.StatusNotFound {
 		t.Fatalf("plain path ngoai doh.5gdag.site phai 404, duoc %d", rec2.Code)
 	}
+	// Khi bat DOH_STRICT_TOKEN=1, plain /fly/dns-query bi tat (404), chi chap nhan token.
+	t.Setenv("DOH_STRICT_TOKEN", "1")
+	req3 := httptest.NewRequest(http.MethodGet, "https://doh.5gdag.site/fly/dns-query?name=api.revenuecat.com&type=A", nil)
+	rec3 := httptest.NewRecorder()
+	handleFlyDNS(rec3, req3)
+	if rec3.Code != http.StatusNotFound {
+		t.Fatalf("khi bat DOH_STRICT_TOKEN=1, plain path phai 404, duoc %d", rec3.Code)
+	}
 }
 
 func TestBuildWireResponseAAAA(t *testing.T) {

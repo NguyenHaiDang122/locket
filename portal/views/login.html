@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAG LocketGold — Đăng nhập &amp; Đăng ký</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icon-locketgold.svg">
+  <link rel="stylesheet" href="/assets/portal.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon-locketgold.svg" alt="DAG">
+        <span>DAG <span>LocketGold</span></span>
+      </a>
+      <nav class="nav-menu">
+        <a href="/">Trang chủ</a>
+        <a href="/#goi">Gói dịch vụ</a>
+        <a href="/#huong-dan">Hướng dẫn</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn ghost sm" href="/">← Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="wrap-narrow">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+          <h2 id="authTitle" style="margin-bottom:0; font-size:21px;">Đăng nhập tài khoản DAG</h2>
+          <a class="btn ghost sm" href="/">← Trang chủ</a>
+        </div>
+        <p id="authPlanNote" class="alert info hidden"></p>
+
+        <div class="tabs">
+          <button id="tabLogin" class="tab active" type="button">Đăng nhập</button>
+          <button id="tabRegister" class="tab" type="button">Đăng ký</button>
+        </div>
+
+        <div id="authMsg" class="alert hidden"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginAccount">Email hoặc tên đăng nhập</label>
+            <input id="loginAccount" type="text" autocomplete="username" placeholder="vd: haidang hoặc email@gmail.com" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Mật khẩu</label>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+          </div>
+          <button class="btn primary block" type="submit">Đăng nhập</button>
+        </form>
+
+        <form id="registerForm" class="hidden">
+          <div class="form-group">
+            <label for="regAccount">Email hoặc tên đăng nhập</label>
+            <input id="regAccount" type="text" autocomplete="username" placeholder="vd: haidang hoặc email@gmail.com" required>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Mật khẩu (tối thiểu 8 ký tự)</label>
+            <input id="regPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Tối thiểu 8 ký tự" required>
+          </div>
+          <div class="form-group">
+            <label for="regPasswordConfirm">Nhập lại mật khẩu</label>
+            <input id="regPasswordConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Nhập lại mật khẩu" required>
+          </div>
+          <button class="btn primary block" type="submit">Tạo tài khoản &amp; Tiếp tục</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2027 DAG LocketGold · 5gdag.site · Hệ thống tự chủ độc lập
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<div class="dash-card">
+        <div class="admin-tools">
+          <div class="tabs" style="margin-bottom:0;" id="filterTabs">
+            <button class="tab active" data-filter="all" type="button">Tất cả</button>
+            <button class="tab" data-filter="pending" type="button">Chờ duyệt</button>
+            <button class="tab" data-filter="approved" type="button">Hoạt động</button>
+            <button class="tab" data-filter="expired" type="button">Hết hạn</button>
+            <button class="tab" data-filter="rejected" type="button">Từ chối</button>
+            <button class="tab" data-filter="banned" type="button">Bị khóa</button>
+          </div>
+          <div class="admin-search">
+            <input id="searchBox" type="search" placeholder="Tìm tài khoản hoặc username" aria-label="Tìm tài khoản hoặc username Locket">
+            <button id="btnRefresh" class="btn ghost sm" type="button">Làm mới</button>
+          </div>
+        </div>
+
+        <div id="adminActionMsg" class="alert hidden"></div>
+
+        <div class="table-wrap">
+          <table class="accounts-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tài khoản</th>
+                <th>Locket Username</th>
+                <th>Gói &amp; Hạn</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+
+<dialog id="accountDialog" aria-labelledby="accountDialogTitle">
+  <header>
+    <h2 id="accountDialogTitle">Thao tác tài khoản</h2>
+    <form method="dialog"><button class="btn ghost sm" autofocus>Đóng</button></form>
+  </header>
+  <p id="accountDialogUser"></p>
+  <div id="accountDialogActions"></div>
+</dialog>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAG LocketGold — Tải hồ sơ DNS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icon-locketgold.svg">
+  <link rel="stylesheet" href="/assets/portal.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon-locketgold.svg" alt="DAG">
+        <span>DAG <span>LocketGold</span></span>
+      </a>
+      <nav class="nav-menu">
+        <a href="/">Trang chủ</a>
+        <a href="/#goi">Gói dịch vụ</a>
+        <a href="/#huong-dan">Hướng dẫn</a>
+        <a id="navOrders" href="/lich-su-don" class="hidden">Lịch sử đơn hàng</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="userMenuWrap" class="user-menu hidden">
+          <button id="userMenuBtn" class="user-pill" type="button" aria-expanded="false">
+            <span id="navUserAvatar" class="user-avatar-sm">U</span>
+            <span id="navUser">Tài khoản</span>
+            <span class="user-pill-chev" aria-hidden="true">▾</span>
+          </button>
+          <div id="userDropdown" class="user-dropdown hidden">
+            <div class="user-drop-head">
+              <span id="userDropName" class="user-drop-name">—</span>
+              <span id="userDropSub" class="user-drop-sub">—</span>
+            </div>
+            <a class="user-drop-item" href="/kich-hoat">Kích hoạt / Đổi gói</a>
+            <a class="user-drop-item" href="/lich-su-don">Lịch sử đơn hàng</a>
+            <a class="user-drop-item" href="/ho-so">Hồ sơ DNS (.mobileconfig)</a>
+            <div class="user-drop-sep"></div>
+            <button id="btnLogout" class="user-drop-item user-drop-danger" type="button">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="dash-shell">
+      <div class="dash-head">
+        <div class="dash-head-left">
+          <a class="btn ghost sm" href="/lich-su-don">← Lịch sử đơn hàng</a>
+          <h1>Tải hồ sơ DNS Locket Gold</h1>
+          <p>Cài hồ sơ chứa token HMAC riêng của tài khoản và bật tin cậy Root CA trên iPhone.</p>
+        </div>
+        <div class="nav-actions">
+          <a class="btn ghost sm" href="/kich-hoat">Đổi gói / Username</a>
+        </div>
+      </div>
+
+      <div id="profileMsg" class="alert hidden"></div>
+
+      <div id="profileLockedBox" class="dash-card hidden">
+        <h2 class="dash-card-title">Chưa có hồ sơ khả dụng</h2>
+        <p class="dash-card-sub">Tài khoản chưa kích hoạt gói nào hoặc gói hiện tại đã hết hạn. Vui lòng chọn gói để kích hoạt lại.</p>
+        <a class="btn primary" href="/kich-hoat">Đi tới chọn gói kích hoạt</a>
+      </div>
+
+      <div id="downloadCard" class="download-showcase hidden" style="margin-top:0;">
+        <div class="download-showcase-top">
+          <div>
+            <span class="download-ready-pill">✦ Đã kích hoạt · Hồ sơ DoH riêng tư</span>
+            <h2>Hồ sơ DNS riêng của bạn đã sẵn sàng</h2>
+            <p class="sub">Hồ sơ gắn token HMAC riêng cho <b id="profileLocketText">@—</b> · <span id="profilePlanText">—</span> · <span id="profileExpiryText">—</span></p>
+          </div>
+          <a class="btn gold download-cta" href="/api/locket/mobileconfig">Tải hồ sơ .mobileconfig</a>
+        </div>
+        <div class="download-steps">
+          <div class="download-step">
+            <div class="download-step-head"><span class="step-pill">1</span>Mở bằng Safari</div>
+            <p>Bấm tải hồ sơ bằng <b>Safari</b> trên iPhone rồi chọn <b>Cho phép</b>.</p>
+          </div>
+          <div class="download-step">
+            <div class="download-step-head"><span class="step-pill">2</span>Bật DNS DAG</div>
+            <p>Vào <b>Cài đặt → VPN &amp; Quản lý thiết bị</b> để cài hồ sơ và chọn DNS <b>DAG</b>.</p>
+          </div>
+          <div class="download-step">
+            <div class="download-step-head"><span class="step-pill">3</span>Tin cậy Root CA</div>
+            <p>Vào <b>Giới thiệu → Cài đặt tin cậy chứng nhận</b> và gạt bật <b>DAG Root CA</b>.</p>
+          </div>
+          <div class="download-step">
+            <div class="download-step-head"><span class="step-pill">4</span>Cài lại Locket</div>
+            <p>Xóa app Locket, tải lại từ <b>App Store</b> và đăng nhập đúng username đã duyệt.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2027 DAG LocketGold · 5gdag.site · Hệ thống tự chủ độc lập
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/profile.js"></script>
+</body>
+</html>

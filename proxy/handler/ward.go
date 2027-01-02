@@ -34,6 +34,7 @@ const WardRegisterURL = "https://5gdag.site"
 type WardChecker struct {
 	mu        sync.RWMutex
 	approved  map[string]bool
+	deniedIDs map[string]bool
 	fetched   bool
 	lastFetch time.Time
 	enabled   bool
@@ -45,11 +46,12 @@ type WardChecker struct {
 // NewWardChecker tao checker (enabled=false → IsApproved luon true).
 func NewWardChecker(enabled bool, url, secret string) *WardChecker {
 	return &WardChecker{
-		approved: map[string]bool{},
-		enabled:  enabled,
-		url:      strings.TrimSpace(url),
-		secret:   strings.TrimSpace(secret),
-		client:   &http.Client{Timeout: 15 * time.Second},
+		approved:  map[string]bool{},
+		deniedIDs: map[string]bool{},
+		enabled:   enabled,
+		url:       strings.TrimSpace(url),
+		secret:    strings.TrimSpace(secret),
+		client:    &http.Client{Timeout: 15 * time.Second},
 	}
 }
 
@@ -79,7 +81,8 @@ func (w *WardChecker) Start(interval time.Duration) {
 type wardListResponse struct {
 	OK   bool `json:"ok"`
 	Data struct {
-		Usernames []string `json:"usernames"`
+		Usernames     []string `json:"usernames"`
+		DeniedUserIDs []string `json:"denied_user_ids"`
 	} `json:"data"`
 }
 
@@ -117,13 +120,37 @@ func (w *WardChecker) Refresh(ctx context.Context) error {
 			next[n] = true
 		}
 	}
+	nextDenied := make(map[string]bool, len(parsed.Data.DeniedUserIDs))
+	for _, uid := range parsed.Data.DeniedUserIDs {
+		if u := strings.TrimSpace(uid); u != "" {
+			nextDenied[u] = true
+		}
+	}
 	w.mu.Lock()
 	w.approved = next
+	w.deniedIDs = nextDenied
 	w.fetched = true
 	w.lastFetch = time.Now()
 	w.mu.Unlock()
-	slog.Info("ward: da tai danh sach duyet", "count", len(next))
+	slog.Info("ward: da tai danh sach duyet", "count", len(next), "denied_ids", len(nextDenied))
 	return nil
+}
+
+// IsDeniedUserID kiem tra userId cua DoH token co bi khoa/thu hoi khong.
+func (w *WardChecker) IsDeniedUserID(uid string) bool {
+	if w == nil || !w.enabled {
+		return false
+	}
+	u := strings.TrimSpace(uid)
+	if u == "" {
+		return false
+	}
+	w.mu.RLock()
+	defer w.mu.RUnlock()
+	if !w.fetched {
+		return false
+	}
+	return w.deniedIDs[u]
 }
 
 // NormalizeWardUsername chuan hoa: bo '@', lowercase, trim.

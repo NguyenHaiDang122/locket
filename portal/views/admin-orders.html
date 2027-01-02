@@ -1,0 +1,25 @@
+<div class="dash-card order-list">
+        <h2 style="margin-bottom:12px;">Đơn thanh toán VietQR (hiệu lực 10 phút)</h2>
+        <div id="orderMsg" class="alert hidden"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã đơn</th>
+                <th>Tài khoản web</th>
+                <th>Locket</th>
+                <th>Gói &amp; Số tiền</th>
+                <th>Trạng thái</th>
+                <th>Hết hạn / Giao dịch</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+        <nav class="order-pager" aria-label="Phân trang đơn hàng">
+          <span id="orderPageInfo" aria-live="polite"></span>
+          <button class="btn ghost sm" id="orderPrev" type="button">Trước</button>
+          <button class="btn ghost sm" id="orderNext" type="button">Sau</button>
+        </nav>
+      </div>

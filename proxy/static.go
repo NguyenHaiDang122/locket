@@ -53,6 +53,13 @@ func (s *proxyServer) newStaticServer() *http.Server {
 	mux.HandleFunc("/robots.txt", robotsHandler)
 
 	serveProfile := func(w http.ResponseWriter, r *http.Request) {
+		if dohStrictTokenEnabled() {
+			setSecurityHeaders(w)
+			w.Header().Set("Location", "https://5gdag.site")
+			w.Header().Set("Cache-Control", "no-store")
+			w.WriteHeader(http.StatusFound)
+			return
+		}
 		if !s.staticLimiter.Allow(handler.ClientIP(r.RemoteAddr)) {
 			writeStaticRateLimited(w)
 			return

@@ -1,0 +1,17 @@
+<div class="stats">
+        <div class="stat"><b id="stTotal">0</b><span>Tổng tài khoản</span></div>
+        <div class="stat"><b id="stPending">0</b><span>Chờ duyệt</span></div>
+        <div class="stat"><b id="stApproved">0</b><span>Đang hoạt động</span></div>
+        <div class="stat"><b id="stExpired">0</b><span>Đã hết hạn</span></div>
+        <div class="stat"><b id="stBanned">0</b><span>Bị khóa</span></div>
+      </div>
+
+<section class="overview-report">
+  <header><h2>Báo cáo theo ngày</h2>
+    <select id="reportRange" aria-label="Khoảng thời gian báo cáo"><option value="7">7 ngày qua</option><option value="30">30 ngày qua</option></select>
+  </header>
+  <div class="report-grid">
+    <figure class="dash-card"><figcaption>Doanh thu đã thanh toán</figcaption><strong id="revenueSum"></strong><div id="revenueChart"></div></figure>
+    <figure class="dash-card"><figcaption>Người dùng đăng ký mới</figcaption><strong id="usersSum"></strong><div id="usersChart"></div></figure>
+  </div>
+</section>

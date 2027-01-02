@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAG LocketGold — Trang chủ</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icon-locketgold.svg">
+  <link rel="stylesheet" href="/assets/portal.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon-locketgold.svg" alt="DAG">
+        <span>DAG <span>LocketGold</span></span>
+      </a>
+      <nav class="nav-menu">
+        <a href="/">Trang chủ</a>
+        <a href="#goi">Gói dịch vụ</a>
+        <a href="#huong-dan">Hướng dẫn</a>
+        <a id="navOrders" href="/lich-su-don" class="hidden">Lịch sử đơn hàng</a>
+      </nav>
+      <div class="nav-actions">
+        <a id="btnNavLogin" class="btn sm" href="/login">Đăng nhập</a>
+        <div id="userMenuWrap" class="user-menu hidden">
+          <button id="userMenuBtn" class="user-pill" type="button" aria-expanded="false">
+            <span id="navUserAvatar" class="user-avatar-sm">U</span>
+            <span id="navUser">Tài khoản</span>
+            <span class="user-pill-chev" aria-hidden="true">▾</span>
+          </button>
+          <div id="userDropdown" class="user-dropdown hidden">
+            <div class="user-drop-head">
+              <span id="userDropName" class="user-drop-name">—</span>
+              <span id="userDropSub" class="user-drop-sub">—</span>
+            </div>
+            <a class="user-drop-item" href="/kich-hoat">Kích hoạt / Đổi gói</a>
+            <a class="user-drop-item" href="/lich-su-don">Lịch sử đơn hàng</a>
+            <a class="user-drop-item" href="/ho-so">Hồ sơ DNS (.mobileconfig)</a>
+            <div class="user-drop-sep"></div>
+            <button id="btnLogout" class="user-drop-item user-drop-danger" type="button">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- BANNER -->
+    <section class="hero-banner reveal">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-chip">✦ DAG LocketGold · Tự chủ DNS &amp; MITM</span>
+          <h1>Nâng cấp <span class="gold-text">Locket Gold</span> riêng tư cho tài khoản của bạn</h1>
+          <p class="hero-lead">
+            Trải nghiệm tính năng Gold ngay trên tài khoản của bạn. Kích hoạt đơn giản, không cần ứng dụng bên thứ ba.
+          </p>
+          <div class="hero-cta">
+            <button id="btnHeroRegister" class="btn gold" type="button">Đăng ký kích hoạt</button>
+            <a class="btn hero-ghost" href="#goi">Xem các gói</a>
+          </div>
+          <div class="hero-metrics">
+            <div><b>7 Ngày</b><span>Dùng thử miễn phí</span></div>
+            <div><b>106+</b><span>Khung Kawaii</span></div>
+            <div><b>1:1</b><span>Hồ sơ / tài khoản</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="/assets/welcome_banner_wide.jpg" alt="DAG LocketGold Banner">
+          <div class="hero-visual-caption">
+            <span>Tự động quản lý hạn</span>
+            <span>5gdag.site</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD GÓI -->
+    <section id="goi" class="section reveal reveal-d1">
+      <div class="sec-head">
+        <p class="sec-label">Gói kích hoạt</p>
+        <h2>Chọn gói phù hợp</h2>
+        <p>Chạm vào gói bất kỳ để đăng nhập tài khoản và kích hoạt cho username Locket của bạn.</p>
+      </div>
+
+      <div class="plans-grid">
+        <article class="plan-card" data-plan="trial_7d" data-plan-label="Miễn phí 7 ngày">
+          <span class="plan-tag">Dùng thử</span>
+          <h3>Miễn phí 7 ngày</h3>
+          <div class="plan-price">0₫ <small>/ 7 ngày</small></div>
+          <p class="plan-desc">Trải nghiệm đầy đủ toàn bộ tính năng Gold trong 7 ngày ngay lập tức (1 lần/tài khoản).</p>
+          <ul class="plan-features">
+            <li>Huy hiệu Gold &amp; mở khóa 106+ khung</li>
+            <li>Gỡ quảng cáo &amp; quay video 60 giây</li>
+            <li>Hồ sơ DoH riêng cho 1 username Locket</li>
+            <li>Tự động ngắt khi hết hạn 7 ngày</li>
+          </ul>
+          <button class="btn ghost block js-open-register" data-plan="trial_7d" data-plan-label="Miễn phí 7 ngày" type="button">Đăng ký dùng thử</button>
+        </article>
+
+        <article class="plan-card featured" data-plan="months_3" data-plan-label="Gói 3 Tháng (90 ngày)">
+          <span class="plan-tag">Phổ biến</span>
+          <h3>Gói 3 Tháng</h3>
+          <div class="plan-price"><span data-price-plan="months_3">29.000₫</span> <small>/ 90 ngày</small></div>
+          <p class="plan-desc">Sử dụng liên tục trong 3 tháng, thanh toán VietQR tự động duyệt qua SePay.</p>
+          <ul class="plan-features">
+            <li>Toàn bộ đặc quyền Locket Gold &amp; khung mới</li>
+            <li>Hồ sơ DoH ký HMAC riêng chống chia sẻ</li>
+            <li>Cho phép đổi sang username khác khi cần</li>
+            <li>Hỗ trợ gia hạn nhanh sau 90 ngày</li>
+          </ul>
+          <button class="btn gold block js-open-register" data-plan="months_3" data-plan-label="Gói 3 Tháng (90 ngày)" type="button">Đăng ký gói 3 tháng</button>
+        </article>
+
+        <article class="plan-card" data-plan="lifetime" data-plan-label="Gói Vĩnh viễn">
+          <span class="plan-tag">Cao cấp</span>
+          <h3>Gói Vĩnh viễn</h3>
+          <div class="plan-price"><span data-price-plan="lifetime">99.000₫</span> <small>/ không giới hạn</small></div>
+          <p class="plan-desc">Kích hoạt không giới hạn thời gian trên hệ thống tự chủ DAG.</p>
+          <ul class="plan-features">
+            <li>Không giới hạn ngày sử dụng</li>
+            <li>Full tính năng, bộ lọc &amp; khung Kawaii</li>
+            <li>Ưu tiên duyệt &amp; đổi username Locket</li>
+            <li>Quản lý, tải lại hồ sơ mọi lúc trên web</li>
+          </ul>
+          <button class="btn block js-open-register" data-plan="lifetime" data-plan-label="Gói Vĩnh viễn" type="button">Đăng ký vĩnh viễn</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- HƯỚNG DẪN -->
+    <section id="huong-dan" class="section reveal reveal-d2">
+      <div class="sec-head">
+        <p class="sec-label">Quy trình</p>
+        <h2>4 bước kích hoạt đơn giản</h2>
+      </div>
+      <div class="grid-4">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h4>Đăng nhập tài khoản</h4>
+          <p>Đăng nhập hoặc tạo tài khoản mới bằng email / tên đăng nhập.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h4>Chọn gói &amp; username</h4>
+          <p>Chọn gói thời hạn, kiểm tra và lưu đúng username Locket.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h4>Thanh toán / Kích hoạt</h4>
+          <p>Quét VietQR tự động duyệt hoặc nhận ngay 7 ngày dùng thử.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">4</span>
+          <h4>Cài &amp; Tin cậy CA</h4>
+          <p>Cài hồ sơ, bật tin cậy <b>DAG Root CA</b> rồi cài lại Locket.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2027 DAG LocketGold · 5gdag.site · Hệ thống tự chủ độc lập
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/home.js"></script>
+</body>
+</html>

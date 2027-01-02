@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAG LocketGold — Thanh toán VietQR</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icon-locketgold.svg">
+  <link rel="stylesheet" href="/assets/portal.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon-locketgold.svg" alt="DAG">
+        <span>DAG <span>LocketGold</span></span>
+      </a>
+      <nav class="nav-menu">
+        <a href="/">Trang chủ</a>
+        <a href="/#goi">Gói dịch vụ</a>
+        <a href="/#huong-dan">Hướng dẫn</a>
+        <a id="navOrders" href="/lich-su-don" class="hidden">Lịch sử đơn hàng</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="userMenuWrap" class="user-menu hidden">
+          <button id="userMenuBtn" class="user-pill" type="button" aria-expanded="false">
+            <span id="navUserAvatar" class="user-avatar-sm">U</span>
+            <span id="navUser">Tài khoản</span>
+            <span class="user-pill-chev" aria-hidden="true">▾</span>
+          </button>
+          <div id="userDropdown" class="user-dropdown hidden">
+            <div class="user-drop-head">
+              <span id="userDropName" class="user-drop-name">—</span>
+              <span id="userDropSub" class="user-drop-sub">—</span>
+            </div>
+            <a class="user-drop-item" href="/kich-hoat">Kích hoạt / Đổi gói</a>
+            <a class="user-drop-item" href="/lich-su-don">Lịch sử đơn hàng</a>
+            <a class="user-drop-item" href="/ho-so">Hồ sơ DNS (.mobileconfig)</a>
+            <div class="user-drop-sep"></div>
+            <button id="btnLogout" class="user-drop-item user-drop-danger" type="button">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="pay-shell">
+      <div class="pay-head">
+        <a class="btn ghost sm" href="/kich-hoat">← Quay lại chọn gói</a>
+        <div id="payTimerBadge" class="pay-timer">
+          <span class="pay-dot" aria-hidden="true"></span>
+          <span id="payTimerText">Đơn hết hạn sau 10:00</span>
+        </div>
+      </div>
+
+      <div id="payMsg" class="alert hidden"></div>
+
+      <div id="payEmptyBox" class="dash-card hidden">
+        <h2 class="dash-card-title">Không có đơn thanh toán đang chờ</h2>
+        <p class="dash-card-sub">Đơn có thể đã hết hạn 10 phút, đã hủy hoặc chưa được tạo.</p>
+        <div class="pay-actions">
+          <a class="btn primary" href="/kich-hoat">Chọn gói &amp; tạo đơn mới</a>
+          <a class="btn ghost" href="/lich-su-don">Xem lịch sử đơn hàng</a>
+        </div>
+      </div>
+
+      <div id="payGrid" class="pay-grid hidden">
+        <div class="pay-qr-card">
+          <span class="sec-label">Thanh toán VietQR · Tự động duyệt</span>
+          <h2 style="font-size:21px; margin-top:4px;">Quét mã bằng app Ngân hàng</h2>
+          <div class="pay-qr-frame">
+            <img id="payQrImg" src="" alt="Mã VietQR thanh toán ACB">
+          </div>
+          <div id="payAmountHero" class="pay-amount-hero">0₫</div>
+          <div id="payWaitPill" class="pay-wait-pill">
+            <span class="pay-dot" aria-hidden="true"></span>
+            <span>Đang chờ nhận tiền · Tự động kiểm tra</span>
+          </div>
+        </div>
+
+        <div class="pay-info-card">
+          <h2 class="dash-card-title">Thông tin chuyển khoản</h2>
+          <p class="dash-card-sub">Chuyển đúng số tiền và giữ nguyên nội dung để hệ thống SePay tự động kích hoạt sau vài giây.</p>
+
+          <div class="pay-rows">
+            <div class="pay-row">
+              <span class="pay-row-label">Gói dịch vụ</span>
+              <span id="payPlanName" class="pay-row-val">—</span>
+            </div>
+            <div class="pay-row">
+              <span class="pay-row-label">Username Locket</span>
+              <span id="payLocketUser" class="pay-row-val mono">—</span>
+            </div>
+            <div class="pay-row">
+              <span class="pay-row-label">Ngân hàng</span>
+              <span id="payBankName" class="pay-row-val">ACB (Ngân hàng Á Châu)</span>
+            </div>
+            <div class="pay-row">
+              <span class="pay-row-label">Số tài khoản</span>
+              <span class="pay-row-val">
+                <span id="payAccountNo" class="mono" style="font-size:14px;">19599691</span>
+                <button class="pay-copy-btn js-copy" data-copy-target="payAccountNo" type="button">Sao chép</button>
+              </span>
+            </div>
+            <div class="pay-row">
+              <span class="pay-row-label">Chủ tài khoản</span>
+              <span id="payAccountName" class="pay-row-val">NGUYEN HAI DANG</span>
+            </div>
+            <div class="pay-row">
+              <span class="pay-row-label">Số tiền</span>
+              <span class="pay-row-val">
+                <span id="payAmountVal">0₫</span>
+                <button class="pay-copy-btn js-copy" data-copy-target="payAmountRaw" type="button">Sao chép</button>
+                <span id="payAmountRaw" class="hidden">0</span>
+              </span>
+            </div>
+            <div class="pay-row">
+              <span class="pay-row-label">Nội dung CK</span>
+              <span class="pay-row-val">
+                <span id="payOrderCode" class="mono" style="font-size:14px; color:#966308;">—</span>
+                <button class="pay-copy-btn js-copy" data-copy-target="payOrderCode" type="button">Sao chép</button>
+              </span>
+            </div>
+          </div>
+
+          <div class="alert info" style="font-size:12.5px;">
+            Đơn thanh toán chỉ có hiệu lực trong <b>10 phút</b>. Hết thời gian trên vui lòng tạo đơn mới trước khi chuyển khoản.
+          </div>
+
+          <div class="pay-actions">
+            <button id="btnCheckOrder" class="btn primary" type="button">Tôi đã chuyển khoản</button>
+            <button id="btnRecreateOrder" class="btn gold hidden" type="button">Tạo đơn mới (10 phút)</button>
+            <button id="btnCancelOrder" class="btn ghost" type="button">Hủy đơn</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2027 DAG LocketGold · 5gdag.site · Hệ thống tự chủ độc lập
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/payment.js"></script>
+</body>
+</html>

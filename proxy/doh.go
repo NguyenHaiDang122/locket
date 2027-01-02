@@ -774,6 +774,37 @@ func dohHostMatches(hostHeader string) bool {
 	return h == want
 }
 
+var (
+	dohDynamicDenyMu sync.RWMutex
+	dohDynamicDenyFn func(string) bool
+)
+
+// setDynamicDoHDenyChecker gan ham kiem tra userId bi thu hoi tu WardChecker.
+func setDynamicDoHDenyChecker(fn func(string) bool) {
+	dohDynamicDenyMu.Lock()
+	dohDynamicDenyFn = fn
+	dohDynamicDenyMu.Unlock()
+}
+
+func isDynamicDoHDenied(uid string) bool {
+	dohDynamicDenyMu.RLock()
+	fn := dohDynamicDenyFn
+	dohDynamicDenyMu.RUnlock()
+	if fn == nil {
+		return false
+	}
+	return fn(uid)
+}
+
+func dohStrictTokenEnabled() bool {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("DOH_STRICT_TOKEN"))) {
+	case "1", "true", "on", "yes":
+		return true
+	default:
+		return false
+	}
+}
+
 func dohTokenOK(r *http.Request) bool {
 	tok := r.PathValue("token")
 	if tok != "" {
@@ -784,8 +815,13 @@ func dohTokenOK(r *http.Request) bool {
 			return true
 		}
 	}
-	if dohHostMatches(r.Host) && (r.URL.Path == "/fly/dns-query" || r.URL.Path == "/health/fly") {
-		return true
+	if dohHostMatches(r.Host) {
+		if r.URL.Path == "/health/fly" {
+			return true
+		}
+		if r.URL.Path == "/fly/dns-query" && !dohStrictTokenEnabled() {
+			return true
+		}
 	}
 	return false
 }
@@ -813,6 +849,9 @@ func dohUserTokenUID(tok string) (string, bool) {
 		if strings.TrimSpace(denied) == uid {
 			return "", false
 		}
+	}
+	if isDynamicDoHDenied(uid) {
+		return "", false
 	}
 	mac := hmac.New(sha256.New, []byte(secret))
 	mac.Write([]byte(uid))

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAG LocketGold — Chọn gói &amp; Kích hoạt</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icon-locketgold.svg">
+  <link rel="stylesheet" href="/assets/portal.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon-locketgold.svg" alt="DAG">
+        <span>DAG <span>LocketGold</span></span>
+      </a>
+      <nav class="nav-menu">
+        <a href="/">Trang chủ</a>
+        <a href="/#goi">Gói dịch vụ</a>
+        <a href="/#huong-dan">Hướng dẫn</a>
+        <a id="navOrders" href="/lich-su-don" class="hidden">Lịch sử đơn hàng</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="userMenuWrap" class="user-menu hidden">
+          <button id="userMenuBtn" class="user-pill" type="button" aria-expanded="false">
+            <span id="navUserAvatar" class="user-avatar-sm">U</span>
+            <span id="navUser">Tài khoản</span>
+            <span class="user-pill-chev" aria-hidden="true">▾</span>
+          </button>
+          <div id="userDropdown" class="user-dropdown hidden">
+            <div class="user-drop-head">
+              <span id="userDropName" class="user-drop-name">—</span>
+              <span id="userDropSub" class="user-drop-sub">—</span>
+            </div>
+            <a class="user-drop-item" href="/kich-hoat">Kích hoạt / Đổi gói</a>
+            <a class="user-drop-item" href="/lich-su-don">Lịch sử đơn hàng</a>
+            <a class="user-drop-item" href="/ho-so">Hồ sơ DNS (.mobileconfig)</a>
+            <div class="user-drop-sep"></div>
+            <button id="btnLogout" class="user-drop-item user-drop-danger" type="button">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="dash-shell">
+      <div class="dash-head">
+        <div class="dash-head-left">
+          <a class="btn ghost sm" href="/">← Về trang chủ</a>
+          <h1>Kích hoạt Locket Gold</h1>
+          <p>Chọn gói thời hạn, lưu username Locket rồi tiến hành kích hoạt hoặc thanh toán VietQR.</p>
+        </div>
+        <div>
+          <span id="infoBadge" class="badge none">Chưa kích hoạt</span>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card">
+          <h2 class="dash-card-title">Thiết lập gói &amp; Username Locket</h2>
+          <p class="dash-card-sub">Chọn một trong 3 gói bên dưới và nhập đúng username Locket của bạn.</p>
+
+          <div id="dashMsg" class="alert hidden"></div>
+
+          <form id="activateForm">
+            <div class="form-group">
+              <label>1. Chọn gói thời hạn</label>
+              <select id="locketPlan" class="hidden" aria-hidden="true">
+                <option value="trial_7d">Miễn phí 7 ngày (Dùng thử)</option>
+                <option value="months_3">Gói 3 Tháng (90 ngày)</option>
+                <option value="lifetime">Gói Vĩnh viễn</option>
+              </select>
+              <div class="plan-picker" id="planPicker">
+                <button type="button" class="plan-opt active" data-plan="trial_7d">
+                  <span class="plan-opt-tag">Dùng thử</span>
+                  <span class="plan-opt-name">Miễn phí 7 ngày</span>
+                  <span class="plan-opt-meta">0₫ · 7 ngày</span>
+                </button>
+                <button type="button" class="plan-opt" data-plan="months_3">
+                  <span class="plan-opt-tag">Phổ biến</span>
+                  <span class="plan-opt-name">Gói 3 Tháng</span>
+                  <span class="plan-opt-meta" data-opt-price="months_3">29.000₫ · 90 ngày</span>
+                </button>
+                <button type="button" class="plan-opt" data-plan="lifetime">
+                  <span class="plan-opt-tag">Cao cấp</span>
+                  <span class="plan-opt-name">Gói Vĩnh viễn</span>
+                  <span class="plan-opt-meta" data-opt-price="lifetime">99.000₫ · Vĩnh viễn</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="locketUsername">2. Nhập &amp; lưu username Locket</label>
+              <div class="input-check-row">
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix">@</span>
+                  <input id="locketUsername" type="text" placeholder="vd: dag1202" required>
+                </div>
+                <button id="btnSaveLocket" class="btn ghost btn-check" type="button">Lưu</button>
+              </div>
+              <div id="locketPreview" class="locket-preview hidden"></div>
+              <p class="field-hint">Bấm <b>Lưu</b> để gắn username vào tài khoản. Khi bấm <b>Kích hoạt</b> ở dưới mới thực hiện kích hoạt / thanh toán.</p>
+            </div>
+
+            <div id="pendingOrderBanner" class="pending-order-card hidden">
+              <div class="pending-order-top">
+                <div class="pending-order-meta">
+                  <span class="pending-order-title">
+                    <span class="pay-dot" aria-hidden="true"></span>
+                    <span id="pendingOrderCode">Đơn #—</span>
+                  </span>
+                  <span id="pendingOrderText" class="pending-order-sub">—</span>
+                </div>
+                <div class="pending-order-actions">
+                  <a id="btnResumeOrder" class="btn sm primary" href="/thanh-toan">Mở thanh toán</a>
+                  <button id="btnQuickCancelOrder" class="btn sm ghost" type="button">Hủy đơn cũ</button>
+                </div>
+              </div>
+            </div>
+
+            <button id="btnActivate" class="btn primary block" type="submit">Kích hoạt</button>
+          </form>
+        </div>
+
+        <div class="dash-card">
+          <h2 class="dash-card-title">Trạng thái tài khoản</h2>
+          <p class="dash-card-sub">Thông tin gói và hạn sử dụng được cập nhật trực tiếp.</p>
+
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <span class="kpi-label">Tài khoản web</span>
+              <span id="infoAccount" class="kpi-value">—</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Username Locket</span>
+              <span id="infoLocket" class="kpi-value mono">Chưa gắn</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Gói đã chọn</span>
+              <span id="infoPlan" class="kpi-value">Dùng thử 7 ngày</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Thời hạn</span>
+              <span id="infoExpiry" class="kpi-value">Chưa kích hoạt</span>
+            </div>
+          </div>
+
+          <div id="adminNoteBox" class="alert info hidden"></div>
+
+          <div id="dashProfileShortcut" class="hidden" style="margin-bottom:14px;">
+            <a class="btn gold block" href="/ho-so">Mở trang tải hồ sơ DNS (.mobileconfig)</a>
+          </div>
+
+          <div class="dash-progress">
+            <div id="progStep1" class="prog-step current"><i>1</i>Kích hoạt</div>
+            <div id="progStep2" class="prog-step"><i>2</i>Thanh toán</div>
+            <div id="progStep3" class="prog-step"><i>3</i>Cài đặt</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2027 DAG LocketGold · 5gdag.site · Hệ thống tự chủ độc lập
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/activate.js"></script>
+</body>
+</html>

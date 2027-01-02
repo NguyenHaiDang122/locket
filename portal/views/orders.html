@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAG LocketGold — Lịch sử đơn hàng</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icon-locketgold.svg">
+  <link rel="stylesheet" href="/assets/portal.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon-locketgold.svg" alt="DAG">
+        <span>DAG <span>LocketGold</span></span>
+      </a>
+      <nav class="nav-menu">
+        <a href="/">Trang chủ</a>
+        <a href="/#goi">Gói dịch vụ</a>
+        <a href="/#huong-dan">Hướng dẫn</a>
+        <a id="navOrders" href="/lich-su-don" class="hidden">Lịch sử đơn hàng</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="userMenuWrap" class="user-menu hidden">
+          <button id="userMenuBtn" class="user-pill" type="button" aria-expanded="false">
+            <span id="navUserAvatar" class="user-avatar-sm">U</span>
+            <span id="navUser">Tài khoản</span>
+            <span class="user-pill-chev" aria-hidden="true">▾</span>
+          </button>
+          <div id="userDropdown" class="user-dropdown hidden">
+            <div class="user-drop-head">
+              <span id="userDropName" class="user-drop-name">—</span>
+              <span id="userDropSub" class="user-drop-sub">—</span>
+            </div>
+            <a class="user-drop-item" href="/kich-hoat">Kích hoạt / Đổi gói</a>
+            <a class="user-drop-item" href="/lich-su-don">Lịch sử đơn hàng</a>
+            <a class="user-drop-item" href="/ho-so">Hồ sơ DNS (.mobileconfig)</a>
+            <div class="user-drop-sep"></div>
+            <button id="btnLogout" class="user-drop-item user-drop-danger" type="button">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="dash-shell">
+      <div class="dash-head">
+        <div class="dash-head-left">
+          <a class="btn ghost sm" href="/">← Về trang chủ</a>
+          <h1>Lịch sử đơn hàng</h1>
+          <p>Theo dõi tất cả đơn dùng thử &amp; thanh toán VietQR, mở lại trang thanh toán hoặc xem hồ sơ cài đặt.</p>
+        </div>
+        <div class="nav-actions">
+          <button id="btnRefreshHistory" class="btn ghost sm" type="button">Làm mới</button>
+          <a class="btn primary sm" href="/kich-hoat">Kích hoạt Gold</a>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div id="historyMsg" class="alert hidden"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã đơn</th>
+                <th>Locket</th>
+                <th>Gói &amp; Số tiền</th>
+                <th>Trạng thái</th>
+                <th>Thời gian / Hết hạn</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="userOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2027 DAG LocketGold · 5gdag.site · Hệ thống tự chủ độc lập
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/orders.js"></script>
+</body>
+</html>

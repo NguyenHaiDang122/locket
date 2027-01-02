@@ -30,7 +30,7 @@ import {
 import { rateLimiter } from './ratelimit.js';
 
 /** Service name reported by /health. */
-export const SERVICE_NAME = 'b1steam-dns';
+export const SERVICE_NAME = 'dag-dns';
 
 /**
  * Fly.io MITM proxy — KHÔNG commit IP thật vào repo công khai.
@@ -107,8 +107,34 @@ export function detectFormat(request, url) {
   if (accept.includes('application/dns-json')) return 'json';
   if (accept.includes('application/dns-message')) return 'wire';
   if (request.method === 'POST') return 'wire';
+  if (url.searchParams.get('dns')) return 'wire';
   if (url.searchParams.get('name')) return 'json';
   return 'json';
+}
+
+/**
+ * Extract RFC 8484 DNS wire message from POST body or GET `?dns=` base64url.
+ *
+ * @param {Request} request
+ * @param {URL} url
+ * @returns {Promise<Uint8Array|null>}
+ */
+async function readWireBytes(request, url) {
+  if (request.method === 'POST') {
+    return new Uint8Array(await request.arrayBuffer());
+  }
+  const enc = url.searchParams.get('dns');
+  if (!enc) return null;
+  try {
+    let b64 = enc.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4 !== 0) b64 += '=';
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
+    return out;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -155,7 +181,7 @@ async function handleFly(request, url, env) {
   const ip = flyProxyIp(env);
 
   if (format === 'wire') {
-    const bytes = new Uint8Array(await request.arrayBuffer());
+    const bytes = await readWireBytes(request, url);
     const question = parseWireQuestion(bytes);
     if (!question) {
       return jsonResponse({ error: 'Malformed DNS message', Status: 2 }, 400);
@@ -229,7 +255,7 @@ async function handleAlloc(request, url, env, segment) {
   const family = familyForKey(segment);
 
   if (format === 'wire') {
-    const bytes = new Uint8Array(await request.arrayBuffer());
+    const bytes = await readWireBytes(request, url);
     const question = parseWireQuestion(bytes);
     if (!question) {
       return jsonResponse({ error: 'Malformed DNS message', Status: 2 }, 400);
@@ -334,12 +360,12 @@ async function handleRequest(request, env = {}, ctx = {}) {
       }
       return jsonResponse({
         success: answerMatches,
-        service: 'b1steam-locketgold-mitm',
+        service: 'dag-locketgold-mitm',
         mode: 'doh-fly-probe',
         detail: {
           host: 'api.revenuecat.com',
           answerMatches,
-          flyPath: 'doh.b1s.id.vn/fly/dns-query',
+          flyPath: 'doh.5gdag.site/fly/dns-query',
         },
         note: 'Probe đối chiếu FLY_PROXY_IP (secret DoH worker) với IP Fly MITM hiện tại.',
       }, answerMatches ? 200 : 503);

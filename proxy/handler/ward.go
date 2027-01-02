@@ -27,7 +27,7 @@ import (
 )
 
 // WardRegisterURL la trang dang ky LocketGold ma popup tro toi.
-const WardRegisterURL = "https://b1s.id.vn/locketvip"
+const WardRegisterURL = "https://5gdag.site"
 
 // WardChecker cache danh sach username da duyet lay tu backend
 // GET /api/v2/locket/approved (header X-B1s-Proxy-Secret).
@@ -234,10 +234,10 @@ func WardPopupConfigJSON() string {
 		"tag":                  "LOCKET GOLD — B1STEAM",
 		"tag_gradient":         true,
 		"tag_style":            "gold_gradient",
-		"title":                "Đăng ký LocketGold tại B1sTeam",
+		"title":                "Đăng ký LocketGold tại DAG",
 		"feature_set": []map[string]any{{
-			"title": "Đăng ký LocketGold tại B1sTeam",
-			"body":  "Username Locket của bạn chưa có trong danh sách đã duyệt. Đăng nhập B1sTeam, gửi username để duyệt và nhận Gold vĩnh viễn miễn phí tại b1s.id.vn/locketvip — chỉ mất vài phút.",
+			"title": "Đăng ký LocketGold tại DAG",
+			"body":  "Username Locket của bạn chưa có trong danh sách đã duyệt. Đăng nhập DAG, gửi username để duyệt và nhận Gold vĩnh viễn tại 5gdag.site.",
 		}},
 		"primary_button_title": "Đăng ký FREE ngay",
 		"campaign":             "b1s_ward_register",
@@ -309,7 +309,7 @@ func WardLockdown(body []byte) []byte {
 
 // WardBlockedResponse la body khi WARD_BLOCK_NETWORK bat (chan mang cho request bi ward).
 func WardBlockedResponse() []byte {
-	return []byte(`{"ok":false,"error":"ward_register_required","message":"Username Locket chua dang ky LocketGold tai B1sTeam. Dang nhap va gui username de duyet tai https://b1s.id.vn/locketvip","register_url":"https://b1s.id.vn/locketvip","service":"b1steam-locketgold"}`)
+	return []byte(`{"ok":false,"error":"ward_register_required","message":"Username Locket chua dang ky LocketGold tai DAG. Dang nhap va gui username de duyet tai https://5gdag.site","register_url":"https://5gdag.site","service":"dag-locketgold"}`)
 }
 
 // WardChangeProfileLockdownResponse la mock changeProfileInfo khi bi ward:

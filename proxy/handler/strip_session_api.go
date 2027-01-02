@@ -29,7 +29,7 @@ func stripAPIConfig() (string, string) {
 	stripAPIOnce.Do(func() {
 		u := strings.TrimSpace(os.Getenv("WARD_BACKEND_URL"))
 		if u == "" {
-			u = "https://api-b1steam.b1s.id.vn/api/v2/locket/approved"
+			return
 		}
 		base := strings.TrimSuffix(u, "/approved")
 		stripAPIEndpoint = strings.TrimSuffix(base, "/") + "/strip/session"

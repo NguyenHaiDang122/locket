@@ -141,7 +141,7 @@ func WriteRateLimited(w http.ResponseWriter) {
 		"ok":      false,
 		"error":   "rate_limited",
 		"message": "B1sTeam: qua gioi han truy cap, thu lai sau 60 giay.",
-		"service": "b1steam-locketgold",
+		"service": "dag-locketgold",
 	})
 }
 

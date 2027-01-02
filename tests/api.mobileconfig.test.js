@@ -54,7 +54,7 @@ test('buildMobileconfig sinh XML đầy đủ payload', () => {
   assert.ok(xml.includes('PayloadContent'), 'thiếu PayloadContent');
   assert.ok(xml.includes('PayloadEnabled'), 'thiếu PayloadEnabled');
   assert.ok(xml.includes('com.apple.dnsSettings.managed'), 'thiếu payload DoH');
-  assert.ok(xml.includes('doh.b1s.id.vn/fly/dns-query'), 'thiếu URL DoH');
+  assert.ok(xml.includes('doh.5gdag.site/fly/dns-query'), 'thiếu URL DoH');
   assert.ok(xml.includes('<key>DNSSettings</key>'), 'thiếu khối DNSSettings');
   assert.ok(xml.includes('<key>SupplementalMatchDomains</key>'), 'thiếu SupplementalMatchDomains');
   assert.ok(xml.includes('<key>ServerURL</key>'), 'thiếu ServerURL');

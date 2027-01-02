@@ -26,9 +26,9 @@ else
 fi
 
 for index in ${TARGETS}; do
-  echo "==> Deploying b1steam-frames-${index}"
+  echo "==> Deploying dag-frames-${index}"
   ${WRANGLER} deploy --env "f${index}"
-  echo "==> b1steam-frames-${index} deployed"
+  echo "==> dag-frames-${index} deployed"
 done
 
 echo "==> Done: ${TARGETS}"

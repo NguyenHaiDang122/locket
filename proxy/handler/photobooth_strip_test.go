@@ -321,8 +321,8 @@ func TestFetchBytesRetry(t *testing.T) {
 }
 
 func TestJsDelivrMirror(t *testing.T) {
-	raw := "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/x.png"
-	want := "https://cdn.jsdelivr.net/gh/nhb-1201/public_b1s_locket@main/assets/photobooth/frames/4o/x.png"
+	raw := "https://raw.githubusercontent.com/NguyenHaiDang122/locket/main/assets/photobooth/frames/4o/x.png"
+	want := "https://cdn.jsdelivr.net/gh/NguyenHaiDang122/locket@main/assets/photobooth/frames/4o/x.png"
 	if got := jsDelivrMirror(raw); got != want {
 		t.Fatalf("mirror sai: %q", got)
 	}

@@ -180,10 +180,10 @@ func TestDoHNonWhitelistedTokenForwardsUpstream(t *testing.T) {
 }
 
 func TestDoHNonWhitelistedPublicRefused(t *testing.T) {
-	// Đường public /fly không token (Host doh.b1s.id.vn): REFUSED như cũ.
+	// Đường public /fly không token (Host doh.5gdag.site): REFUSED như cũ.
 	q := buildWireQueryForTest(0x4444, "example.com", 1)
 	req := httptest.NewRequest(http.MethodPost, "/fly/dns-query", bytes.NewReader(q))
-	req.Host = "doh.b1s.id.vn"
+	req.Host = "doh.5gdag.site"
 	req.Header.Set("Content-Type", "application/dns-message")
 	rec := httptest.NewRecorder()
 	handleFlyDNS(rec, req)
@@ -203,7 +203,7 @@ func TestDoHNonWhitelistedPublicRefused(t *testing.T) {
 
 	// JSON: Status 5.
 	req2 := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=example.com&type=A", nil)
-	req2.Host = "doh.b1s.id.vn"
+	req2.Host = "doh.5gdag.site"
 	rec2 := httptest.NewRecorder()
 	handleFlyDNS(rec2, req2)
 	var parsed struct {
@@ -336,21 +336,21 @@ func TestDoHPerUserToken(t *testing.T) {
 
 func TestDoHLegacyPlainPathOnDoHHost(t *testing.T) {
 	// Ho so cu goi /fly/dns-query khong token tren chinh hostname
-	// doh.b1s.id.vn (sau cutover sang tunnel) -> van phuc vu binh thuong.
+	// doh.5gdag.site (sau cutover sang tunnel) -> van phuc vu binh thuong.
 	t.Setenv("FLY_PROXY_IP", "203.0.113.9")
 	t.Setenv("DOH_PATH_TOKEN", "testtoken123")
-	req := httptest.NewRequest(http.MethodGet, "https://doh.b1s.id.vn/fly/dns-query?name=api.revenuecat.com&type=A", nil)
+	req := httptest.NewRequest(http.MethodGet, "https://doh.5gdag.site/fly/dns-query?name=api.revenuecat.com&type=A", nil)
 	rec := httptest.NewRecorder()
 	handleFlyDNS(rec, req)
 	if rec.Code != http.StatusOK {
-		t.Fatalf("plain path tren doh.b1s.id.vn phai 200, duoc %d", rec.Code)
+		t.Fatalf("plain path tren doh.5gdag.site phai 200, duoc %d", rec.Code)
 	}
-	// Cung duong dan do nhung Host khac (locket-doh...) -> 404.
-	req2 := httptest.NewRequest(http.MethodGet, "https://locket-doh.b1s.id.vn/fly/dns-query?name=api.revenuecat.com&type=A", nil)
+	// Cung duong dan do nhung Host khac -> 404.
+	req2 := httptest.NewRequest(http.MethodGet, "https://other.5gdag.site/fly/dns-query?name=api.revenuecat.com&type=A", nil)
 	rec2 := httptest.NewRecorder()
 	handleFlyDNS(rec2, req2)
 	if rec2.Code != http.StatusNotFound {
-		t.Fatalf("plain path ngoai doh.b1s.id.vn phai 404, duoc %d", rec2.Code)
+		t.Fatalf("plain path ngoai doh.5gdag.site phai 404, duoc %d", rec2.Code)
 	}
 }
 

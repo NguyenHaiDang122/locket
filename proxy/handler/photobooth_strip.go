@@ -563,11 +563,11 @@ var (
 
 // jsDelivrMirror đổi URL raw.githubusercontent của repo này sang jsDelivr.
 func jsDelivrMirror(url string) string {
-	const rawPrefix = "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/"
+	const rawPrefix = "https://raw.githubusercontent.com/NguyenHaiDang122/locket/main/"
 	if !strings.HasPrefix(url, rawPrefix) {
 		return ""
 	}
-	return "https://cdn.jsdelivr.net/gh/nhb-1201/public_b1s_locket@main/" + strings.TrimPrefix(url, rawPrefix)
+	return "https://cdn.jsdelivr.net/gh/NguyenHaiDang122/locket@main/" + strings.TrimPrefix(url, rawPrefix)
 }
 
 func fetchFrameBytesCached(ctx context.Context, url string) ([]byte, error) {

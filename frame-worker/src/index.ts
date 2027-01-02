@@ -21,7 +21,7 @@ interface Env {
   VERIFY_BASE?: string;        // endpoint verify license (device-bound)
 }
 
-const VERIFY_BASE_DEFAULT = "https://locket.b1s.id.vn/api/v2/locketgold/verify";
+const VERIFY_BASE_DEFAULT = "https://5gdag.site/api/v2/locketgold/verify";
 const LIC_CACHE_MS = 3_600_000; // 60 phút
 const licCache = new Map<string, { at: number; ok: boolean }>();
 
@@ -178,7 +178,7 @@ export default {
     // /assets/* — URL trong camera_filter_config tro vao day.
     // File nhi phan nam trong repo locket-gold-hub (raw.githubusercontent.com) → 301 redirect.
     if (url.pathname.startsWith("/assets/")) {
-      const base = (env.ASSET_RAW_BASE || "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main").replace(/\/+$/, "");
+      const base = (env.ASSET_RAW_BASE || "https://raw.githubusercontent.com/NguyenHaiDang122/locket/main").replace(/\/+$/, "");
       return new Response(null, {
         status: 301,
         headers: {

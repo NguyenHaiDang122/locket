@@ -4,16 +4,16 @@
 #   wrangler secret put PROXY_SHARED_KEY --config wrangler.raw.toml
 # (mặc định — client dùng license thiết bị (x-b1s-license + x-b1s-device) xác thực qua
 #  https://locket.b1s.id.vn/api/v2/locketgold/verify — không cần secret)
-name = "b1steam-frame-raw"
+name = "dag-frame-raw"
 main = "src/index.ts"
 compatibility_date = "2026-11-14"
 workers_dev = true
 
-# Không route qua domain b1s.id.vn: /apply-frame & /frame-raw đều yêu cầu x-b1s-proxy-key
+# Không route qua domain chính: /apply-frame & /frame-raw đều yêu cầu x-b1s-proxy-key
 # hoặc license hợp lệ — không được public tay trắng.
 [vars]
-ASSET_RAW_BASE = "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main"
-VERIFY_BASE = "https://locket.b1s.id.vn/api/v2/locketgold/verify"
+ASSET_RAW_BASE = "https://raw.githubusercontent.com/NguyenHaiDang122/locket/main"
+VERIFY_BASE = "https://5gdag.site/api/v2/locketgold/verify"
 
 [[rules]]
 type = "CompiledWasm"

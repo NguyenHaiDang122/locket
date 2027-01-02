@@ -5,29 +5,29 @@
 # Mỗi worker có cùng một mã nguồn, khác nhau ở tên (và ở CDN cache).
 # ---------------------------------------------------------------------------
 
-name = "b1steam-frames"
+name = "dag-frames"
 main = "src/index.ts"
 compatibility_date = "2026-01-01"
 workers_dev = true
 
 # Sáu bản deploy dùng chung mã nguồn (deploy.sh gọi `wrangler deploy --env fN`).
 [env.f1]
-name = "b1steam-frames-1"
+name = "dag-frames-1"
 
 [env.f2]
-name = "b1steam-frames-2"
+name = "dag-frames-2"
 
 [env.f3]
-name = "b1steam-frames-3"
+name = "dag-frames-3"
 
 [env.f4]
-name = "b1steam-frames-4"
+name = "dag-frames-4"
 
 [env.f5]
-name = "b1steam-frames-5"
+name = "dag-frames-5"
 
 [env.f6]
-name = "b1steam-frames-6"
+name = "dag-frames-6"
 
 # ---------------------------------------------------------------------------
 # Bindings

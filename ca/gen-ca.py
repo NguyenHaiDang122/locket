@@ -30,9 +30,9 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.x509.oid import NameOID
 
-DEFAULT_CN = "B1sTeam Root CA"
-DEFAULT_ORG = "B1sTeam"
-DEFAULT_UNIT = "B1sTeam Trust Services"
+DEFAULT_CN = "DAG Root CA"
+DEFAULT_ORG = "DAG"
+DEFAULT_UNIT = "DAG Trust Services"
 DEFAULT_LOCALITY = "Ho Chi Minh City"
 DEFAULT_COUNTRY = "VN"
 
@@ -99,7 +99,7 @@ def main() -> int:
         .issuer_name(subject)
         .public_key(key.public_key())
         .serial_number(serial)
-        .not_valid_before(now - dt.timedelta(minutes=5))
+        .not_valid_before(now - dt.timedelta(days=730))
         .not_valid_after(now + dt.timedelta(days=args.days))
         .add_extension(x509.BasicConstraints(ca=True, path_length=None), critical=True)
         .add_extension(

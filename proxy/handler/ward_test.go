@@ -50,7 +50,7 @@ func TestWardLockdownStripsGoldOnly(t *testing.T) {
 			t.Fatalf("ward lockdown con chua %s: %s", bad, out)
 		}
 	}
-	for _, want := range []string{`"b1s_ward_register_required":true`, "https://b1s.id.vn/locketvip", `"is_locked":false`, `"unlocked":true`} {
+	for _, want := range []string{`"b1s_ward_register_required":true`, "https://5gdag.site", `"is_locked":false`, `"unlocked":true`} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("ward lockdown thieu hoac dung sai %s: %s", want, out)
 		}

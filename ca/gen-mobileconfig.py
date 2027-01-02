@@ -23,7 +23,7 @@ import sys
 import uuid
 from pathlib import Path
 
-DEFAULT_DOH_URL = "https://doh.b1s.id.vn/fly/dns-query"
+DEFAULT_DOH_URL = "https://doh.5gdag.site/fly/dns-query"
 
 DEFAULT_DOMAINS = [
     "api.revenuecat.com",
@@ -92,21 +92,21 @@ def build_profile(ca_der: bytes, doh_url: str, domains: list[str]) -> str:
 \t<array>
 \t\t<dict>
 \t\t\t<key>PayloadCertificateFileName</key>
-\t\t\t<string>B1sTeam-Root-CA.cer</string>
+\t\t\t<string>DAG-Root-CA.cer</string>
 \t\t\t<key>PayloadContent</key>
 \t\t\t<data>
 {wrap76(ca_b64)}
 \t\t\t</data>
 \t\t\t<key>PayloadDescription</key>
-\t\t\t<string>B1sTeam Root CA - proxy MITM Locket / RevenueCat / Firebase (Gold vinh vien).</string>
+\t\t\t<string>DAG Root CA - proxy MITM Locket / RevenueCat / Firebase (Gold vinh vien).</string>
 \t\t\t<key>PayloadDisplayName</key>
-\t\t\t<string>B1sTeam Root CA</string>
+\t\t\t<string>DAG Root CA</string>
 \t\t\t<key>PayloadEnabled</key>
 \t\t\t<true/>
 \t\t\t<key>PayloadIdentifier</key>
-\t\t\t<string>vn.b1steam.locketgold.rootca</string>
+\t\t\t<string>site.5gdag.locketgold.rootca</string>
 \t\t\t<key>PayloadOrganization</key>
-\t\t\t<string>B1sTeam - b1s.id.vn</string>
+\t\t\t<string>DAG - 5gdag.site</string>
 \t\t\t<key>PayloadType</key>
 \t\t\t<string>com.apple.security.root</string>
 \t\t\t<key>PayloadUUID</key>
@@ -127,13 +127,13 @@ def build_profile(ca_der: bytes, doh_url: str, domains: list[str]) -> str:
 \t\t\t\t</array>
 \t\t\t</dict>
 \t\t\t<key>PayloadDescription</key>
-\t\t\t<string>DoH cua B1sTeam cho Locket / Firebase / RevenueCat.</string>
+\t\t\t<string>DoH cua DAG cho Locket / Firebase / RevenueCat.</string>
 \t\t\t<key>PayloadDisplayName</key>
-\t\t\t<string>B1sTeam LocketGold - DoH</string>
+\t\t\t<string>DAG LocketGold - DoH</string>
 \t\t\t<key>PayloadIdentifier</key>
-\t\t\t<string>vn.b1steam.locketgold.dns</string>
+\t\t\t<string>site.5gdag.locketgold.dns</string>
 \t\t\t<key>PayloadOrganization</key>
-\t\t\t<string>B1sTeam - b1s.id.vn</string>
+\t\t\t<string>DAG - 5gdag.site</string>
 \t\t\t<key>PayloadType</key>
 \t\t\t<string>com.apple.dnsSettings.managed</string>
 \t\t\t<key>PayloadUUID</key>
@@ -145,13 +145,13 @@ def build_profile(ca_der: bytes, doh_url: str, domains: list[str]) -> str:
 \t\t</dict>
 \t</array>
 \t<key>PayloadDescription</key>
-\t<string>B1sTeam LocketGold (Free) - Gold vinh vien, cai 1 cham khong can Shadowrocket.</string>
+\t<string>DAG LocketGold - Gold vinh vien, cai 1 cham khong can Shadowrocket.</string>
 \t<key>PayloadDisplayName</key>
-\t<string>B1sTeam LocketGold (Free) - MITM + DoH</string>
+\t<string>DAG LocketGold - MITM + DoH</string>
 \t<key>PayloadIdentifier</key>
-\t<string>vn.b1steam.locketgold.profile</string>
+\t<string>site.5gdag.locketgold.profile</string>
 \t<key>PayloadOrganization</key>
-\t<string>B1sTeam - b1s.id.vn</string>
+\t<string>DAG - 5gdag.site</string>
 \t<key>PayloadRemovalDisallowed</key>
 \t<false/>
 \t<key>PayloadScope</key>

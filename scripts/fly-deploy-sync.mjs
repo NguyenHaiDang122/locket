@@ -126,7 +126,7 @@ function resolveAppName() {
   if (process.env.FLY_APP) return process.env.FLY_APP;
   const local = readJsonFile(path.join(ROOT, 'fly-app.local.json'));
   if (local && typeof local.app === 'string' && local.app) return local.app;
-  return 'b1steam-locketgold';
+  return 'dag-locketgold';
 }
 
 function appExists(app) {
@@ -275,7 +275,7 @@ function syncBackend(ip, backendDir) {
 
 async function verify() {
   const checks = [];
-  for (const url of ['https://doh.b1s.id.vn/health', 'https://doh.b1s.id.vn/health/fly']) {
+  for (const url of ['https://doh.5gdag.site/health', 'https://doh.5gdag.site/health/fly']) {
     try {
       const r = await fetch(url, { signal: AbortSignal.timeout(15_000) });
       const text = await r.text();
@@ -346,7 +346,7 @@ async function main() {
         opts.skipDeploy ? '[skip] flyctl deploy' : 'flyctl deploy (proxy/)',
         existingIp ? 'giữ IPv4 hiện có' : 'flyctl ips allocate-v4 (dedicated; --shared-ip nếu muốn dùng chung)',
         opts.skipSecretSync ? '[skip] đồng bộ IP' : `wrangler secret put FLY_PROXY_IP (dns) + UPDATE dns_config.proxy_ip (backend D1)`,
-        'verify https://doh.b1s.id.vn/health + /health/fly',
+        'verify https://doh.5gdag.site/health + /health/fly',
       ],
     }, null, 2));
     return;

@@ -68,7 +68,7 @@ func InjectRevenueCat(body []byte) ([]byte, error) {
 	subscriber["management_url"] = nil
 	subscriber["first_seen"] = GoldPurchaseDate
 	subscriber["original_purchase_date"] = GoldPurchaseDate
-	subscriber["original_app_user_id"] = "b1steam-gold"
+	subscriber["original_app_user_id"] = "dag-gold"
 	subscriber["original_application_version"] = "1600"
 	subscriber["original_platform"] = "ios"
 
@@ -79,9 +79,9 @@ func InjectRevenueCat(body []byte) ([]byte, error) {
 	root["Attention"] = GoldAttentionMessage
 	root["attention_banner"] = map[string]any{
 		"type":        "info",
-		"title":       "B1sTeam — LocketGold",
-		"body":        "Chúc mừng! Bạn đã nâng cấp Locket Gold vĩnh viễn — B1sTeam (b1s.id.vn · @b1steam).",
-		"icon":        "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/locket_gold.jpg",
+		"title":       "DAG — LocketGold",
+		"body":        "Chúc mừng! Bạn đã nâng cấp Locket Gold vĩnh viễn — DAG (5gdag.site).",
+		"icon":        "https://raw.githubusercontent.com/NguyenHaiDang122/locket/main/assets/locket_gold.jpg",
 		"dismissible": false,
 		"show_once":   false,
 		"version":     "4.0.0",

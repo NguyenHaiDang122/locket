@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#12321f">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="LocketGold (Free) ✦ B1sTeam — mã nguồn đầy đủ: MITM proxy Go trên Fly.io, DoH + NextDNS rotation, Root CA, worker khung luân phiên. Chỉ Phương Thức 1 (DNS) — cài 1 hồ sơ iOS, 0₫.">
+<meta name="description" content="DAG LocketGold — mã nguồn đầy đủ: MITM proxy Go, Go DoH qua Cloudflare Tunnel, Root CA, worker khung luân phiên. Chỉ Phương Thức 1 (DNS) — cài 1 hồ sơ iOS.">
 <meta name="robots" content="index,follow">
-<title>LocketGold (Free) ✦ B1sTeam — mã nguồn đầy đủ, Gold vĩnh viễn 0₫</title>
+<title>DAG LocketGold — Gold vĩnh viễn</title>
 <link rel="icon" type="image/svg+xml" href="assets/icon-locketgold.svg">
-<link rel="canonical" href="https://b1s.id.vn/locketvip">
+<link rel="canonical" href="https://5gdag.site">
 <meta property="og:type" content="website">
-<meta property="og:title" content="LocketGold (Free) ✦ B1sTeam — Gold vĩnh viễn 0₫">
+<meta property="og:title" content="DAG LocketGold — Gold vĩnh viễn">
 <meta property="og:description" content="MITM proxy Go trên Fly.io · DoH + NextDNS 80% · Root CA ECDSA P-256 · 6 worker khung luân phiên · DNS (1 hồ sơ iOS). Mã nguồn mở.">
-<meta property="og:image" content="https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/icon-locketgold-512.png">
+<meta property="og:image" content="https://raw.githubusercontent.com/NguyenHaiDang122/locket/main/assets/icon-locketgold-512.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root{
@@ -158,15 +158,15 @@
 <header class="hero">
   <span class="blob a"></span><span class="blob b"></span>
   <span class="chip">✦ FREE · 0₫ · VINH VIỄN</span>
-  <h1>Nâng <span class="gold">LocketGold</span><small>(FREE) ✦</small></h1>
+  <h1>Nâng <span class="gold">DAG LocketGold</span><small>✦</small></h1>
   <p class="lead">
-    Toàn bộ mã nguồn của hệ thống LocketGold (Free) của B1sTeam —
-    <b>MITM proxy Go trên Fly.io</b>, <b>DoH + NextDNS xoay vòng 80%</b>, <b>Root CA ECDSA P-256</b>,
-    <b>6 worker khung luân phiên</b> — mở, đọc, tự host. Chỉ cần 1 hồ sơ iOS, không app bên thứ ba.
+    Hệ thống DAG LocketGold tự chủ hoàn toàn —
+    <b>MITM proxy Go + Go DoH qua Cloudflare Tunnel</b>, <b>Root CA ECDSA P-256</b>,
+    <b>6 worker khung luân phiên</b>. Chỉ cần 1 hồ sơ iOS, không app bên thứ ba.
   </p>
   <div class="cta">
-    <a class="btn" href="https://doh.b1s.id.vn/mobileconfig">⚡ Tải hồ sơ .mobileconfig 1-Click</a>
-    <a class="btn ghost" href="https://b1s.id.vn/locketvip">🌿 Hướng dẫn đầy đủ</a>
+    <a class="btn" href="https://doh.5gdag.site/DAG-LocketGold.mobileconfig">⚡ Tải hồ sơ .mobileconfig 1-Click</a>
+    <a class="btn ghost" href="https://github.com/NguyenHaiDang122/locket">📦 Mã nguồn GitHub</a>
   </div>
   <div class="stats">
     <div><b>24</b><span>đặc quyền</span></div>
@@ -181,7 +181,7 @@
   <div class="status" id="status">
     <b><span class="dot" id="dotAll"></span>Trạng thái hệ thống</b>
     <small id="statusText">đang kiểm tra…</small>
-    <small style="margin-left:auto"><a href="https://github.com/nhb-1201/public_b1s_locket">github.com/nhb-1201/public_b1s_locket</a></small>
+    <small style="margin-left:auto"><a href="https://github.com/NguyenHaiDang122/locket">github.com/NguyenHaiDang122/locket</a></small>
   </div>
 
   <!-- CẤU TRÚC -->
@@ -216,13 +216,13 @@
       <h2>8 tầng, <em>mỗi tầng có lớp phòng thủ</em></h2>
     </div>
     <div class="grid g4">
-      <div class="card tile"><div class="ico">🛡️</div><h3>MITM proxy Go — Fly.io</h3><p>Raw TCP :443 → :8443, tự forge leaf EC P-256 theo SNI, chỉ MITM trong allow-list. Ghi đè entitlement + bỏ paywall + mở khung.</p><p class="mono">sin · mitm.b1s.id.vn · allow-list</p></div>
-      <div class="card tile"><div class="ico">🌐</div><h3>DoH Edge — Cloudflare</h3><p><code>/&lt;token&gt;/dns-query</code> = NextDNS riêng từng user; <code>/fly/dns-query</code> = allow-list → IP Fly, còn lại về 1.1.1.1.</p><p class="mono">doh.b1s.id.vn</p></div>
-      <div class="card tile"><div class="ico">🔁</div><h3>NextDNS rotation 80%</h3><p>Mỗi user 1 profile riêng + rewrite domain sang IP Fly. 80% NextDNS / 20% direct, tự fallback 1.1.1.1 khi bão hòa.</p><p class="mono">300k truy vấn / 30 ngày</p></div>
-      <div class="card tile"><div class="ico">🖼️</div><h3>6 worker khung</h3><p>b1steam-frames-1…6 — round-robin, cooldown 60s khi lỗi, cache 24h, phục vụ PNG khung Kawaii.</p><p class="mono">edge · round-robin</p></div>
-      <div class="card tile"><div class="ico">🔑</div><h3>Root CA ECDSA P-256</h3><p>Root CA tự ký CN=B1sTeam Root CA. Private key ngoài repo, không log, không gửi ảnh người dùng lên server.</p><p class="mono">ca/gen-ca.py</p></div>
-      <div class="card tile"><div class="ico">📜</div><h3>Hồ sơ .mobileconfig</h3><p>1 file duy nhất: Root CA EC P-256 + DoH riêng (RFC 8484). Cài xong là Gold — không cần app bên thứ ba.</p><p class="mono">doh.b1s.id.vn/mobileconfig</p></div>
-      <div class="card tile"><div class="ico">🗄️</div><h3>Backend D1 · DoH riêng</h3><p>Cấp hồ sơ DoH riêng theo tài khoản (NextDNS rotation), sinh .mobileconfig nhúng sẵn, ký HMAC-SHA256, audit log.</p><p class="mono">api-b1steam.b1s.id.vn</p></div>
+      <div class="card tile"><div class="ico">🛡️</div><h3>MITM proxy Go — VPS</h3><p>Raw TCP :443 → :8443, tự forge leaf EC P-256 theo SNI, chỉ MITM trong allow-list. Ghi đè entitlement + bỏ paywall + mở khung.</p><p class="mono">vps · dag-locketgold · allow-list</p></div>
+      <div class="card tile"><div class="ico">🌐</div><h3>Go DoH — Cloudflare Tunnel</h3><p><code>/fly/dns-query</code> phục vụ trực tiếp bằng engine Go DoH qua Cloudflare Tunnel, hỗ trợ đủ GET/POST RFC 8484.</p><p class="mono">doh.5gdag.site</p></div>
+      <div class="card tile"><div class="ico">🔁</div><h3>DoH Upstream Pool</h3><p>Hỗ trợ IPv4/IPv6 upstream (Google / Cloudflare) với tự động fallback.</p><p class="mono">Go DoH Engine</p></div>
+      <div class="card tile"><div class="ico">🖼️</div><h3>6 worker khung</h3><p>dag-frames-1…6 — round-robin, cooldown 60s khi lỗi, cache 24h, phục vụ PNG khung Kawaii.</p><p class="mono">edge · round-robin</p></div>
+      <div class="card tile"><div class="ico">🔑</div><h3>Root CA ECDSA P-256</h3><p>Root CA tự ký CN=DAG Root CA. Private key ngoài repo, không log, không gửi ảnh người dùng lên server.</p><p class="mono">ca/gen-ca.py</p></div>
+      <div class="card tile"><div class="ico">📜</div><h3>Hồ sơ .mobileconfig</h3><p>1 file duy nhất: Root CA EC P-256 + DoH riêng (RFC 8484). Cài xong là Gold — không cần app bên thứ ba.</p><p class="mono">doh.5gdag.site/DAG-LocketGold.mobileconfig</p></div>
+      <div class="card tile"><div class="ico">🗄️</div><h3>Web tĩnh · Cloudflare Pages</h3><p>Trang landing phát trên Cloudflare Pages, tải hồ sơ trực tiếp qua HTTPS của Cloudflare Tunnel.</p><p class="mono">5gdag.site</p></div>
       <div class="card tile"><div class="ico">🚧</div><h3>Chống lạm dụng</h3><p>Allow-list SNI, rate-limit per-IP, không open-resolver, CSP + HSTS + COOP/CORP, admin có HMAC session token.</p><p class="mono">defense-in-depth</p></div>
     </div>
   </section>
@@ -281,14 +281,14 @@
       <h2>4 bước, <em>không mất dữ liệu Locket</em></h2>
     </div>
     <div class="grid g4">
-      <div class="card tile"><div class="ico">📲</div><h3>1 · Tải hồ sơ</h3><p>Bấm nút 1-Click ở trên → Safari tải “B1sTeam LocketGold (Free)” về máy.</p></div>
+      <div class="card tile"><div class="ico">📲</div><h3>1 · Tải hồ sơ</h3><p>Bấm nút 1-Click ở trên → Safari tải “DAG LocketGold” về máy.</p></div>
       <div class="card tile"><div class="ico">🧩</div><h3>2 · Cài đặt</h3><p>Cài đặt → Cài đặt chung → VPN và Quản lý thiết bị → chọn hồ sơ → Cài đặt.</p></div>
-      <div class="card tile"><div class="ico">🔏</div><h3>3 · Tin cậy Root CA</h3><p>Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt gốc chứng chỉ → BẬT “B1sTeam Root CA”.</p></div>
+      <div class="card tile"><div class="ico">🔏</div><h3>3 · Tin cậy Root CA</h3><p>Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt gốc chứng chỉ → BẬT “DAG Root CA”.</p></div>
       <div class="card tile"><div class="ico">👑</div><h3>4 · Mở Locket</h3><p>Xóa Locket → tải lại → đăng nhập cũ → thấy huy hiệu Gold ✦.</p></div>
     </div>
     <p style="margin-top:12px;font-size:12px;color:var(--muted)">
-      Chi tiết từng bước + kèm hồ sơ DoH riêng (Bước 10) tại
-      <a href="https://b1s.id.vn/locketvip"><b>b1s.id.vn/locketvip</b></a>.
+      Tải trực tiếp hồ sơ cấu hình tại
+      <a href="https://doh.5gdag.site/DAG-LocketGold.mobileconfig"><b>doh.5gdag.site/DAG-LocketGold.mobileconfig</b></a>.
     </p>
   </section>
 
@@ -312,22 +312,21 @@
     <p class="mono" style="color:#7a4a00">✦ NÂNG LOCKETGOLD (FREE)</p>
     <h2>Gold vĩnh viễn<br>đang chờ bạn</h2>
     <p>0₫ · không cần thẻ · không quảng cáo · huỷ lúc nào cũng được</p>
-    <a class="btn" href="https://b1s.id.vn/locketvip">🚀 Kích hoạt free ngay</a>
+    <a class="btn" href="https://doh.5gdag.site/DAG-LocketGold.mobileconfig">🚀 Kích hoạt ngay</a>
   </div>
 
   <footer>
-    © 2026 B1sTeam — Nguyễn Hoàng Bách ·
-    <a href="https://b1s.id.vn">b1s.id.vn</a> ·
-    <a href="https://github.com/nhb-1201/public_b1s_locket">GitHub</a> ·
-    <a href="https://zalo.me/0833399553">Zalo 083.3399.553</a>
+    © 2027 DAG LocketGold ·
+    <a href="https://5gdag.site">5gdag.site</a> ·
+    <a href="https://github.com/NguyenHaiDang122/locket">GitHub</a>
   </footer>
 </div>
 
 <script>
 (function () {
   'use strict';
-  // ── Frames gallery mẫu (106 khung phục vụ tại b1s.id.vn/locketvip) ───
-  var CDN = 'https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main';
+  // ── Frames gallery mẫu (DAG LocketGold) ───
+  var CDN = 'https://raw.githubusercontent.com/NguyenHaiDang122/locket/main';
   var FRAMES = [
     ['assets/images/kawaii/frame-01.png', 'Kawaii 01'],
     ['assets/images/kawaii/frame-02.png', 'Kawaii 02'],
@@ -357,8 +356,8 @@
   var dotAll = document.getElementById('dotAll');
   var statusText = document.getElementById('statusText');
   var targets = [
-    { url: 'https://doh.b1s.id.vn/health', label: 'DoH Edge' },
-    { url: 'https://doh.b1s.id.vn/health/fly', label: 'MITM Fly.io' }
+    { url: 'https://doh.5gdag.site/health', label: 'DoH Edge' },
+    { url: 'https://doh.5gdag.site/health/fly', label: 'MITM Proxy' }
   ];
   Promise.all(targets.map(function (t) {
     return fetch(t.url, { cache: 'no-store' })

@@ -103,7 +103,7 @@ func DailyWidgetFrame(frames []Frame) Frame {
 
 func frameWorkerPick(workers []string, id string) string {
 	if len(workers) == 0 {
-		return "https://b1steam-frames-1.nhb-120111.workers.dev" // fallback nếu không có pool
+		return "https://raw.githubusercontent.com/NguyenHaiDang122/locket/main/assets/frames" // fallback nếu không có pool
 	}
 	return strings.TrimRight(workers[int(fnv1a32(id))%len(workers)], "/")
 }
@@ -208,12 +208,12 @@ func buildPopupWelcome(now int64) string {
 		"tag":          "LOCKET GOLD",
 		"tag_gradient": true,
 		"tag_style":    "gold_gradient",
-		"title":        "B1sTeam Gold 💛",
+		"title":        "DAG Gold 💛",
 		"feature_set": []map[string]any{
 			{
-				"title":    "Locket Gold — B1sTeam",
-				"body":     "Chúc mừng! Bạn đã nâng cấp Locket Gold thành công bởi B1sTeam — Nguyễn Hoàng Bách · b1s.id.vn · @b1steam.",
-				"imageURL": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/welcome_banner_wide.jpg",
+				"title":    "Locket Gold — DAG",
+				"body":     "Chúc mừng! Bạn đã nâng cấp Locket Gold thành công bởi DAG (5gdag.site).",
+				"imageURL": "https://raw.githubusercontent.com/NguyenHaiDang122/locket/main/assets/welcome_banner_wide.jpg",
 			},
 		},
 		"primary_button_title": "Xong",

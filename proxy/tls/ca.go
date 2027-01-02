@@ -30,9 +30,9 @@ const LeafValidity = 397 * 24 * time.Hour
 
 // LeafKeyUsage / LeafExtKeyUsage mo ta dung cho leaf certificate.
 const (
-	leafCommonNamePrefix = "B1sTeam LocketGold MITM"
-	leafOrganization     = "B1sTeam"
-	leafOrgUnit          = "B1sTeam Trust Services"
+	leafCommonNamePrefix = "DAG LocketGold MITM"
+	leafOrganization     = "DAG"
+	leafOrgUnit          = "DAG Trust Services"
 )
 
 // CA la Root CA dang chay (cert + private key + danh sach SAN).

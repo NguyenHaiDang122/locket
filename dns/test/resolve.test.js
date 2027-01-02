@@ -199,7 +199,7 @@ test('the worker answers the health probe', async () => {
   assert.equal(response.status, 200);
   const body = await response.json();
   assert.equal(body.ok, true);
-  assert.equal(body.service, 'b1steam-dns');
+  assert.equal(body.service, 'dag-dns');
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), '*');
   assert.equal(response.headers.get('Cache-Control'), 'public, max-age=60, s-maxage=60');
   assert.equal(response.headers.get('Vary'), 'Accept');
@@ -259,4 +259,24 @@ test('helper: detectFormat, flyProxyIp and clientIp', () => {
     clientIp(new Request('https://dns.b1s.id.vn/', { headers: { 'CF-Connecting-IP': '9.9.9.9' } })),
     '9.9.9.9',
   );
+});
+
+test('the worker answers RFC 8484 GET ?dns= wire queries', async () => {
+  // Minimal DNS query for api.revenuecat.com A (ID 0x1234)
+  const q = new Uint8Array([
+    0x12, 0x34, 0x01, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    3, 97, 112, 105, 10, 114, 101, 118, 101, 110, 117, 101, 99, 97, 116, 3, 99, 111, 109, 0,
+    0, 1, 0, 1,
+  ]);
+  const b64url = Buffer.from(q).toString('base64url');
+  const response = await worker.fetch(
+    new Request(`https://doh.5gdag.site/fly/dns-query?dns=${b64url}`, {
+      headers: { Accept: 'application/dns-message' },
+    }),
+    { FLY_PROXY_IP: '192.0.2.7' },
+  );
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('Content-Type'), 'application/dns-message');
+  const ans = new Uint8Array(await response.arrayBuffer());
+  assert.deepEqual([...ans.slice(-4)], [192, 0, 2, 7]);
 });

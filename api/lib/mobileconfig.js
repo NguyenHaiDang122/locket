@@ -17,7 +17,7 @@ const fs = require('fs');
 const path = require('path');
 
 /** Public DoH resolver shipped with the profile. */
-const DEFAULT_DNS_URL = 'https://doh.b1s.id.vn/fly/dns-query';
+const DEFAULT_DNS_URL = 'https://doh.5gdag.site/fly/dns-query';
 
 /** Maximum length of a base64 line inside <data> (RFC 4648 recommends 76). */
 const BASE64_LINE_WIDTH = 76;
@@ -189,17 +189,17 @@ function buildMobileconfig(options = {}) {
 	<array>
 		<dict>
 			<key>PayloadCertificateFileName</key>
-			<string>B1sTeam-LocketGold-RootCA.crt</string>
+			<string>DAG-LocketGold-RootCA.crt</string>
 			<key>PayloadContent</key>
 			<data>${payloadContent}</data>
 			<key>PayloadDescription</key>
-			<string>Sau khi cài hồ sơ: Cài đặt &gt; Cài đặt chung &gt; Giới thiệu &gt; Cài đặt tin cậy chứng nhận, bật tin cậy với B1sTeam LocketGold Root CA.</string>
+			<string>Sau khi cài hồ sơ: Cài đặt &gt; Cài đặt chung &gt; Giới thiệu &gt; Cài đặt tin cậy chứng nhận, bật tin cậy với DAG LocketGold Root CA.</string>
 			<key>PayloadDisplayName</key>
-			<string>B1sTeam LocketGold Root CA</string>
+			<string>DAG LocketGold Root CA</string>
 			<key>PayloadEnabled</key>
 			<true/>
 			<key>PayloadIdentifier</key>
-			<string>com.b1steam.locketgold.rootca</string>
+			<string>site.5gdag.locketgold.rootca</string>
 			<key>PayloadType</key>
 			<string>com.apple.security.root</string>
 			<key>PayloadUUID</key>
@@ -220,13 +220,13 @@ ${domainList}
 				</array>
 			</dict>
 			<key>PayloadDescription</key>
-			<string>B1sTeam DoH (DNS over HTTPS) cho LocketGold — máy chủ riêng của B1sTeam.</string>
+			<string>DAG DoH (DNS over HTTPS) cho LocketGold — máy chủ riêng của DAG.</string>
 			<key>PayloadDisplayName</key>
-			<string>B1sTeam LocketGold DoH</string>
+			<string>DAG LocketGold DoH</string>
 			<key>PayloadEnabled</key>
 			<true/>
 			<key>PayloadIdentifier</key>
-			<string>com.b1steam.locketgold.dns</string>
+			<string>site.5gdag.locketgold.dns</string>
 			<key>PayloadType</key>
 			<string>com.apple.dnsSettings.managed</string>
 			<key>PayloadUUID</key>
@@ -242,7 +242,7 @@ ${domainList}
 	<key>PayloadEnabled</key>
 	<true/>
 	<key>PayloadIdentifier</key>
-	<string>com.b1steam.locketgold.profile</string>
+	<string>site.5gdag.locketgold.profile</string>
 	<key>PayloadOrganization</key>
 	<string>${escapeXml(organization)}</string>
 	<key>PayloadRemovalDisallowed</key>

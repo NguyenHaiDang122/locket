@@ -35,10 +35,10 @@ interface Env {
 }
 
 /** Default raw base — repo public_b1s_locket, nhánh main. */
-const DEFAULT_ASSET_RAW_BASE = 'https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main';
+const DEFAULT_ASSET_RAW_BASE = 'https://raw.githubusercontent.com/NguyenHaiDang122/locket/main';
 
 /** Worker name reported by /health. */
-const WORKER_NAME = 'b1steam-frames';
+const WORKER_NAME = 'dag-frames';
 
 /** TTL of the cached frames (seconds). */
 const FRAME_TTL = 86400;

@@ -17,7 +17,7 @@ import (
 const VERSION = "4.0.0"
 
 // ServiceName la ten service dung cho /health va log.
-const ServiceName = "b1steam-locketgold"
+const ServiceName = "dag-locketgold"
 
 // DefaultSANS la danh sach host mac dinh duoc phep MITM.
 //
@@ -116,10 +116,10 @@ func Load() *Config {
 		Port:            envString("PORT", "8443"),
 		StaticPort:      envString("STATIC_PORT", "8080"),
 		FlyIP:           envString("FLY_IP", ""),
-		DoHURL:          envString("DOH_URL", "https://doh.b1s.id.vn/fly/dns-query"),
+		DoHURL:          envString("DOH_URL", "https://doh.5gdag.site/fly/dns-query"),
 		AllowedHosts:    parseHostList(envString("MITM_SANS", ""), DefaultSANS),
 		FrameWorkers:    parseHostList(envString("FRAME_WORKERS", ""), DefaultFrameWorkers()),
-		FrameDrawWorker: envString("FRAME_DRAW_WORKER", "https://b1steam-frame-raw.nhb-120111.workers.dev"),
+		FrameDrawWorker: envString("FRAME_DRAW_WORKER", ""),
 		FrameDrawKey:    envString("FRAME_DRAW_KEY", ""),
 
 		MITMBurst:          envInt("RATE_MITM_BURST", 100),
@@ -138,11 +138,11 @@ func Load() *Config {
 
 		CAFile:           envString("ROOT_CA_FILE", "ca/root-ca.crt"),
 		CAKeyFile:        envString("ROOT_CA_KEY_FILE", "ca/root-ca.key"),
-		MobileConfigPath: envString("MOBILECONFIG_PATH", "mobileconfig/B1sTeam-LocketGold.mobileconfig"),
+		MobileConfigPath: envString("MOBILECONFIG_PATH", "ios/locketgold.mobileconfig"),
 		ReadmePath:       envString("README_PATH", "README.md"),
 
 		WardMode:         envBool("WARD_MODE", false),
-		WardBackendURL:   envString("WARD_BACKEND_URL", "https://api-b1steam.b1s.id.vn/api/v2/locket/approved"),
+		WardBackendURL:   envString("WARD_BACKEND_URL", ""),
 		WardSecret:       envString("WARD_SECRET", envString("PROXY_CHECK_SECRET", "")),
 		WardBlockNetwork: envBool("WARD_BLOCK_NETWORK", false),
 	}

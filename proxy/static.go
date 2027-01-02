@@ -52,7 +52,7 @@ func (s *proxyServer) newStaticServer() *http.Server {
 
 	mux.HandleFunc("/robots.txt", robotsHandler)
 
-	mux.HandleFunc("/B1sTeam-LocketGold.mobileconfig", func(w http.ResponseWriter, r *http.Request) {
+	serveProfile := func(w http.ResponseWriter, r *http.Request) {
 		if !s.staticLimiter.Allow(handler.ClientIP(r.RemoteAddr)) {
 			writeStaticRateLimited(w)
 			return
@@ -64,15 +64,17 @@ func (s *proxyServer) newStaticServer() *http.Server {
 		}
 		setSecurityHeaders(w)
 		w.Header().Set("Content-Type", "application/x-apple-aspen-config")
-		w.Header().Set("Content-Disposition", `attachment; filename="B1sTeam-LocketGold.mobileconfig"`)
-		w.Header().Set("Cache-Control", "public, max-age=3600")
+		w.Header().Set("Content-Disposition", `attachment; filename="DAG-LocketGold.mobileconfig"`)
+		w.Header().Set("Cache-Control", "no-store")
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write(body)
-	})
+	}
+	mux.HandleFunc("/DAG-LocketGold.mobileconfig", serveProfile)
+	mux.HandleFunc("/mobileconfig", serveProfile)
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		setSecurityHeaders(w)
-		w.Header().Set("Location", "https://b1s.id.vn/locketvip")
+		w.Header().Set("Location", "https://5gdag.site")
 		w.Header().Set("Cache-Control", "no-store")
 		w.WriteHeader(http.StatusFound)
 	})
@@ -120,7 +122,7 @@ func writeStaticRateLimited(w http.ResponseWriter) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.Header().Set("Retry-After", "60")
 	w.WriteHeader(http.StatusTooManyRequests)
-	_, _ = w.Write([]byte(`{"ok":false,"error":"rate_limited","service":"b1steam-locketgold"}`))
+	_, _ = w.Write([]byte(`{"ok":false,"error":"rate_limited","service":"dag-locketgold"}`))
 }
 
 // supplementalMatchDomains la danh sach host DUOC gui qua DoH rieng cua
@@ -158,15 +160,15 @@ func buildMobileConfig(caDER []byte, dohURL string, domains []string) []byte {
 
 	// --- Payload 1: Root CA ---
 	b.WriteString("\t\t<dict>\n")
-	b.WriteString("\t\t\t<key>PayloadCertificateFileName</key>\n\t\t\t<string>B1sTeam-Root-CA.cer</string>\n")
+	b.WriteString("\t\t\t<key>PayloadCertificateFileName</key>\n\t\t\t<string>DAG-Root-CA.cer</string>\n")
 	b.WriteString("\t\t\t<key>PayloadContent</key>\n\t\t\t<data>\n")
 	b.WriteString(wrapBase64(base64.StdEncoding.EncodeToString(caDER), 76))
 	b.WriteString("\n\t\t\t</data>\n")
-	b.WriteString("\t\t\t<key>PayloadDescription</key>\n\t\t\t<string>Chứng chỉ gốc của B1sTeam — Nguyễn Hoàng Bách · 083.3399.553. Xác thực bởi Nguyễn Hoàng Bách - LocketGold Free. Cài 1 lần, bật trong Cài đặt tin cậy chứng nhận để LocketGold hoạt động vĩnh viễn.</string>\n")
-	b.WriteString("\t\t\t<key>PayloadDisplayName</key>\n\t\t\t<string>B1sTeam Root CA ✦ Nguyễn Hoàng Bách</string>\n")
+	b.WriteString("\t\t\t<key>PayloadDescription</key>\n\t\t\t<string>Chứng chỉ gốc của DAG (5gdag.site). Cài 1 lần, bật trong Cài đặt tin cậy chứng nhận để LocketGold hoạt động vĩnh viễn.</string>\n")
+	b.WriteString("\t\t\t<key>PayloadDisplayName</key>\n\t\t\t<string>DAG Root CA</string>\n")
 	b.WriteString("\t\t\t<key>PayloadEnabled</key>\n\t\t\t<true/>\n")
-	b.WriteString("\t\t\t<key>PayloadIdentifier</key>\n\t\t\t<string>vn.b1steam.locketgold.rootca</string>\n")
-	b.WriteString("\t\t\t<key>PayloadOrganization</key>\n\t\t\t<string>Nguyễn Hoàng Bách · B1sTeam</string>\n")
+	b.WriteString("\t\t\t<key>PayloadIdentifier</key>\n\t\t\t<string>site.5gdag.locketgold.rootca</string>\n")
+	b.WriteString("\t\t\t<key>PayloadOrganization</key>\n\t\t\t<string>DAG — 5gdag.site</string>\n")
 	b.WriteString("\t\t\t<key>PayloadType</key>\n\t\t\t<string>com.apple.security.root</string>\n")
 	b.WriteString("\t\t\t<key>PayloadUUID</key>\n\t\t\t<string>" + newUUID() + "</string>\n")
 	b.WriteString("\t\t\t<key>PayloadVersion</key>\n\t\t\t<integer>1</integer>\n")
@@ -183,10 +185,10 @@ func buildMobileConfig(caDER []byte, dohURL string, domains []string) []byte {
 	}
 	b.WriteString("\t\t\t\t</array>\n")
 	b.WriteString("\t\t\t</dict>\n")
-	b.WriteString("\t\t\t<key>PayloadDescription</key>\n\t\t\t<string>Đường truyền DNS riêng của B1sTeam (Nguyễn Hoàng Bách · 083.3399.553) — Xác thực bởi Nguyễn Hoàng Bách - LocketGold Free. LocketGold chạy MITM nội bộ, cấu hình 1 lần là xong, không cần Shadowrocket.</string>\n")
-	b.WriteString("\t\t\t<key>PayloadDisplayName</key>\n\t\t\t<string>B1sTeam DNS ✦ LocketGold</string>\n")
-	b.WriteString("\t\t\t<key>PayloadIdentifier</key>\n\t\t\t<string>vn.b1steam.locketgold.dns</string>\n")
-	b.WriteString("\t\t\t<key>PayloadOrganization</key>\n\t\t\t<string>B1sTeam — b1s.id.vn</string>\n")
+	b.WriteString("\t\t\t<key>PayloadDescription</key>\n\t\t\t<string>Đường truyền DNS riêng của DAG (5gdag.site) cho LocketGold. Cấu hình 1 lần là xong, không cần Shadowrocket.</string>\n")
+	b.WriteString("\t\t\t<key>PayloadDisplayName</key>\n\t\t\t<string>DAG DNS ✦ LocketGold</string>\n")
+	b.WriteString("\t\t\t<key>PayloadIdentifier</key>\n\t\t\t<string>site.5gdag.locketgold.dns</string>\n")
+	b.WriteString("\t\t\t<key>PayloadOrganization</key>\n\t\t\t<string>DAG — 5gdag.site</string>\n")
 	b.WriteString("\t\t\t<key>PayloadType</key>\n\t\t\t<string>com.apple.dnsSettings.managed</string>\n")
 	b.WriteString("\t\t\t<key>PayloadUUID</key>\n\t\t\t<string>" + newUUID() + "</string>\n")
 	b.WriteString("\t\t\t<key>PayloadVersion</key>\n\t\t\t<integer>1</integer>\n")
@@ -194,10 +196,10 @@ func buildMobileConfig(caDER []byte, dohURL string, domains []string) []byte {
 	b.WriteString("\t\t</dict>\n")
 
 	b.WriteString("\t</array>\n")
-	b.WriteString("\t<key>PayloadDescription</key>\n\t<string>✦ LOCKETGOLD FREE — Gold VIP vĩnh viễn 0₫\nXác thực bởi Nguyễn Hoàng Bách - LocketGold Free\nThiết kế bởi Nguyễn Hoàng Bách\nZalo 083.3399.553 · b1s.id.vn/locketvip\nCài 1 hồ sơ là xong:\ncài đặt → tin cậy Root CA → cài lại Locket\nKhông app lạ · Không mật khẩu · Không jailbreak</string>\n")
-	b.WriteString("\t<key>PayloadDisplayName</key>\n\t<string>B1sTeam LocketGold ✦ by Nguyễn Hoàng Bách</string>\n")
-	b.WriteString("\t<key>PayloadIdentifier</key>\n\t<string>vn.b1steam.locketgold.profile</string>\n")
-	b.WriteString("\t<key>PayloadOrganization</key>\n\t<string>Nguyễn Hoàng Bách · B1sTeam</string>\n")
+	b.WriteString("\t<key>PayloadDescription</key>\n\t<string>✦ DAG LOCKETGOLD — Gold VIP vĩnh viễn\n5gdag.site\nCài 1 hồ sơ là xong:\ncài đặt → tin cậy Root CA → cài lại Locket\nKhông app lạ · Không mật khẩu · Không jailbreak</string>\n")
+	b.WriteString("\t<key>PayloadDisplayName</key>\n\t<string>DAG LocketGold</string>\n")
+	b.WriteString("\t<key>PayloadIdentifier</key>\n\t<string>site.5gdag.locketgold.profile</string>\n")
+	b.WriteString("\t<key>PayloadOrganization</key>\n\t<string>DAG — 5gdag.site</string>\n")
 	b.WriteString("\t<key>PayloadRemovalDisallowed</key>\n\t<false/>\n")
 	b.WriteString("\t<key>PayloadScope</key>\n\t<string>System</string>\n")
 	b.WriteString("\t<key>PayloadType</key>\n\t<string>Configuration</string>\n")

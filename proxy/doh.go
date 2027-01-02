@@ -25,6 +25,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"log/slog"
 	"net"
 	"net/http"
 	"net/netip"
@@ -760,6 +761,18 @@ func dohAllocKey(r *http.Request) (string, bool) {
 //     giu nguyen tuong thich cho may da cai ho so ma khong phai cai lai.
 //
 // Khong dat secret nao (may Fly production) -> token route tat han 404.
+func dohHostMatches(hostHeader string) bool {
+	h := strings.ToLower(strings.TrimSpace(hostHeader))
+	if idx := strings.LastIndex(h, ":"); idx > -1 && !strings.Contains(h[idx:], "]") {
+		h = h[:idx]
+	}
+	want := strings.ToLower(strings.TrimSpace(os.Getenv("DOH_PUBLIC_HOST")))
+	if want == "" {
+		want = "doh.5gdag.site"
+	}
+	return h == want
+}
+
 func dohTokenOK(r *http.Request) bool {
 	tok := r.PathValue("token")
 	if tok != "" {
@@ -770,7 +783,7 @@ func dohTokenOK(r *http.Request) bool {
 			return true
 		}
 	}
-	if r.Host == "doh.b1s.id.vn" && (r.URL.Path == "/fly/dns-query" || r.URL.Path == "/health/fly") {
+	if dohHostMatches(r.Host) && (r.URL.Path == "/fly/dns-query" || r.URL.Path == "/health/fly") {
 		return true
 	}
 	return false
@@ -862,6 +875,7 @@ func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/dns-message")
 		w.Header().Set("Cache-Control", "public, max-age=60, s-maxage=60")
 		if dohWhitelisted(q.name) {
+			slog.Debug("doh wire allow-list hit", "name", q.name, "qtype", q.qtype, "method", r.Method)
 			if q.qtype == 28 && q.class == 1 {
 				if ips := parseLocalIPv6Addrs(); len(ips) > 0 {
 					_, _ = w.Write(buildDoHWireResponseAAAAList(query, q, ips))
@@ -920,7 +934,7 @@ func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
 			"Status": 0, "TC": false, "RD": true, "RA": true, "AD": false, "CD": false,
 			"Question": []any{map[string]any{"name": name, "type": qtype}},
 			"Answer":   []any{},
-			"Comment":  "B1sTeam LocketGold - allow-list host",
+			"Comment":  "DAG LocketGold - allow-list host",
 		}
 		ans := []any{}
 		if qtype == "A" || qtype == "ANY" {
@@ -955,7 +969,7 @@ func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
 			"Status": 2, "TC": false, "RD": true, "RA": true, "AD": false, "CD": false,
 			"Question": []any{map[string]any{"name": name, "type": qtype}},
 			"Answer":   []any{},
-			"Comment":  "B1sTeam LocketGold - upstream unavailable",
+			"Comment":  "DAG LocketGold - upstream unavailable",
 		})
 		return
 	}
@@ -963,7 +977,7 @@ func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
 		"Status": 5, "TC": false, "RD": true, "RA": true, "AD": false, "CD": false,
 		"Question": []any{map[string]any{"name": name, "type": qtype}},
 		"Answer":   []any{},
-		"Comment":  "B1sTeam LocketGold - allow-list only",
+		"Comment":  "DAG LocketGold - allow-list only",
 	})
 }
 
@@ -983,17 +997,18 @@ func handleHealthFly(w http.ResponseWriter, r *http.Request) {
 		status = http.StatusServiceUnavailable
 	}
 	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.Header().Set("Cache-Control", "public, max-age=60, s-maxage=60")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(map[string]any{
 		"success": matches,
-		"service": "b1steam-locketgold-mitm",
+		"service": "dag-locketgold-mitm",
 		"mode":    "doh-fly-probe",
 		"detail": map[string]any{
 			"host":          "api.revenuecat.com",
 			"answerMatches": matches,
-			"flyPath":       "doh.b1s.id.vn/fly/dns-query",
+			"flyPath":       "doh.5gdag.site/fly/dns-query",
 		},
-		"note": "Probe đối chiếu FLY_PROXY_IP với IP Fly MITM hiện tại.",
+		"note": "Probe đối chiếu FLY_PROXY_IP với IP MITM hiện tại.",
 	})
 }

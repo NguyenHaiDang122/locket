@@ -503,7 +503,7 @@ func (s *proxyServer) proxyError(w http.ResponseWriter, r *http.Request, err err
 	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(http.StatusBadGateway)
-	_, _ = w.Write([]byte(`{"ok":false,"error":"upstream_error","service":"b1steam-locketgold"}`))
+	_, _ = w.Write([]byte(`{"ok":false,"error":"upstream_error","service":"dag-locketgold"}`))
 }
 
 // handleMITM xu ly request MITM (da qua TLS + rate limit).
@@ -604,7 +604,7 @@ func (s *proxyServer) handleMITM(w http.ResponseWriter, r *http.Request) {
 	if !s.upstream.acquire(r.Context()) {
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(http.StatusServiceUnavailable)
-		_, _ = w.Write([]byte(`{"ok":false,"error":"upstream_busy","service":"b1steam-locketgold"}`))
+		_, _ = w.Write([]byte(`{"ok":false,"error":"upstream_busy","service":"dag-locketgold"}`))
 		return
 	}
 	defer s.upstream.release()
@@ -640,6 +640,7 @@ func (s *proxyServer) tlsConfig() *tls.Config {
 				s.log.Error("forge leaf that bai", "host", host, "error", err)
 				return nil, err
 			}
+			s.log.Debug("mitm tls accept", "host", host)
 			return &tls.Config{
 				Certificates: []tls.Certificate{*cert},
 				MinVersion:   tls.VersionTLS12,
@@ -654,9 +655,10 @@ func (s *proxyServer) tlsConfig() *tls.Config {
 // writeHealth tra JSON health.
 func (s *proxyServer) writeHealth(w http.ResponseWriter) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.Header().Set("Cache-Control", "no-store")
 	w.WriteHeader(http.StatusOK)
-	_, _ = w.Write([]byte(`{"ok":true,"service":"b1steam-locketgold","version":"` + s.cfg.Version + `"}`))
+	_, _ = w.Write([]byte(`{"ok":true,"service":"dag-locketgold","version":"` + s.cfg.Version + `"}`))
 }
 
 // writeVersion tra JSON thong tin version.

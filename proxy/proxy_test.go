@@ -517,7 +517,7 @@ func TestHealthPayload(t *testing.T) {
 		t.Fatalf("status = %d, want 200", rec.Code)
 	}
 	body := strings.TrimSpace(rec.Body.String())
-	want := `{"ok":true,"service":"b1steam-locketgold","version":"` + config.VERSION + `"}`
+	want := `{"ok":true,"service":"dag-locketgold","version":"` + config.VERSION + `"}`
 	if body != want {
 		t.Errorf("health body =\n%s\nwant\n%s", body, want)
 	}
@@ -526,13 +526,13 @@ func TestHealthPayload(t *testing.T) {
 // TestBuildMobileConfig kiem tra plist sinh ra co 2 payload dung chuan.
 func TestBuildMobileConfig(t *testing.T) {
 	ca := newTestCA(t)
-	body := buildMobileConfig(ca.RootDER(), "https://doh.b1s.id.vn/fly/dns-query", config.DefaultSANS)
+	body := buildMobileConfig(ca.RootDER(), "https://doh.5gdag.site/fly/dns-query", config.DefaultSANS)
 
 	xml := string(body)
 	for _, needle := range []string{
 		"com.apple.security.root",
 		"com.apple.dnsSettings.managed",
-		"https://doh.b1s.id.vn/fly/dns-query",
+		"https://doh.5gdag.site/fly/dns-query",
 		"<key>PayloadEnabled</key>",
 		"<data>",
 	} {

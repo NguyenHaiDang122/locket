@@ -204,6 +204,12 @@ window.DagPortal = (function () {
     return { redirected: false, user, pendingOrder };
   }
 
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ensureZaloSupportButton, { once: true });
+  } else {
+    ensureZaloSupportButton();
+  }
+
   return {
     $,
     PLAN_CATALOG,

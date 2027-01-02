@@ -155,8 +155,30 @@ window.DagPortal = (function () {
     }
   }
 
+  function ensureZaloSupportButton() {
+    if (!document.body || document.querySelector('.zalo-fab')) return;
+    const link = document.createElement('a');
+    link.className = 'zalo-fab';
+    link.href = 'https://zalo.me/0866984097';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-label', 'Liên hệ hỗ trợ qua Zalo');
+
+    const badge = document.createElement('span');
+    badge.className = 'zalo-fab-badge';
+    badge.textContent = 'ZL';
+
+    const label = document.createElement('span');
+    label.className = 'zalo-fab-label';
+    label.textContent = 'Hỗ trợ Zalo';
+
+    link.append(badge, label);
+    document.body.appendChild(link);
+  }
+
   async function initSession({ requireAuth = false, fetchPlans = true } = {}) {
     bindNavbarEvents();
+    ensureZaloSupportButton();
     const tasks = [api('/api/auth/me', { method: 'GET' })];
     if (fetchPlans) tasks.push(api('/api/plans', { method: 'GET' }));
     const [meRes, plansRes] = await Promise.all(tasks);

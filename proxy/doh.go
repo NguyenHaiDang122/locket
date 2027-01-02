@@ -592,17 +592,18 @@ func dohJSONHeaders(w http.ResponseWriter) {
 }
 
 // dohBlockedUA chặn client desktop/tool (trình duyệt máy tính, curl,
-// script...) — chỉ thiết bị đã cài hồ sơ iOS (Apple CFNetwork/Mobile)
-// và probe hệ thống (UA rỗng) mới qua được.
+// script...) — chỉ thiết bị đã cài hồ sơ iOS (Apple CFNetwork/Mobile,
+// hoặc mDNSResponder không gửi User-Agent đi qua cloudflared thành Go-http-client)
+// mới qua được.
 func dohBlockedUA(ua string) bool {
 	u := strings.ToLower(ua)
-	if u == "" {
+	if u == "" || strings.HasPrefix(u, "go-http-client/") {
 		return false
 	}
 	if strings.Contains(u, "mozilla/") && !strings.Contains(u, "iphone") && !strings.Contains(u, "ipad") && !strings.Contains(u, "ipod") {
 		return true
 	}
-	for _, bad := range []string{"windows nt", "macintosh", "x11;", "cros ", "android", "curl/", "wget", "python-", "go-http-client", "powershell", "postman", "insomnia", "deno/", "node-fetch", "java/", "okhttp", "libwww-perl"} {
+	for _, bad := range []string{"windows nt", "macintosh", "x11;", "cros ", "android", "curl/", "wget", "python-", "powershell", "postman", "insomnia", "deno/", "node-fetch", "java/", "okhttp", "libwww-perl"} {
 		if strings.Contains(u, bad) {
 			return true
 		}
@@ -833,6 +834,7 @@ func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if dohBlockedUA(r.UserAgent()) {
+		slog.Debug("doh blocked ua", "ua", r.UserAgent(), "path", r.URL.Path)
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusForbidden)
 		_, _ = w.Write([]byte(`{"error":"blocked","Status":5}`))

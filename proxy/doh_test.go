@@ -255,6 +255,14 @@ func TestDoHBlocksDesktopUA(t *testing.T) {
 	if rec2.Code != http.StatusOK {
 		t.Fatalf("CFNetwork UA phải được qua, được %d", rec2.Code)
 	}
+	// iOS mDNSResponder không gửi User-Agent → cloudflared chèn Go-http-client/1.1 -> qua bình thường.
+	req3 := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=A", nil)
+	req3.Header.Set("User-Agent", "Go-http-client/1.1")
+	rec3 := httptest.NewRecorder()
+	handleFlyDNS(rec3, withDoHToken(req3))
+	if rec3.Code != http.StatusOK {
+		t.Fatalf("Go-http-client (cloudflared) phải được qua, được %d", rec3.Code)
+	}
 }
 
 func TestDoHJSONWhitelisted(t *testing.T) {

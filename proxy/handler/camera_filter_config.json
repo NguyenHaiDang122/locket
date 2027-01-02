@@ -750,8 +750,8 @@
     {
       "id": "group_b1skhung_shinchan",
       "title": {
-        "en": "DAG · B1sKhung_Shin-Chan💛",
-        "vi": "DAG · B1sKhung_Shin-Chan💛"
+        "en": "DAG · Shin-Chan💛",
+        "vi": "DAG · Shin-Chan💛"
       },
       "filterIds": [
         "b1s_locketvip_shin_chan_ngay_nghi_khung_long_xanh",
@@ -805,8 +805,8 @@
     {
       "id": "group_b1skhung_kitty",
       "title": {
-        "en": "DAG · B1sKhung_HelloKitty💛",
-        "vi": "DAG · B1sKhung_HelloKitty💛"
+        "en": "DAG · HelloKitty💛",
+        "vi": "DAG · HelloKitty💛"
       },
       "filterIds": [
         "b1s_locketvip_hello_kitty_dotted_pink",
@@ -848,8 +848,8 @@
     {
       "id": "group_b1skhung_anime",
       "title": {
-        "en": "DAG · B1sKhung_Anime💛",
-        "vi": "DAG · B1sKhung_Anime💛"
+        "en": "DAG · Anime💛",
+        "vi": "DAG · Anime💛"
       },
       "filterIds": [
         "b1s_locketvip_anime_crew_blue",
@@ -921,8 +921,8 @@
     {
       "id": "group_b1skhung_kawaii",
       "title": {
-        "en": "DAG · B1sKhung_Kawaii💛",
-        "vi": "DAG · B1sKhung_Kawaii💛"
+        "en": "DAG · Kawaii💛",
+        "vi": "DAG · Kawaii💛"
       },
       "filterIds": [
         "b1s_locketvip_be_meo_gau_nau_panda_cau_vong_pastel",
@@ -1002,8 +1002,8 @@
     {
       "id": "group_b1skhung_social",
       "title": {
-        "en": "DAG · B1sKhung_Social💛",
-        "vi": "DAG · B1sKhung_Social💛"
+        "en": "DAG · Social💛",
+        "vi": "DAG · Social💛"
       },
       "filterIds": [
         "b1s_locketvip_instagram_comment_candy",
@@ -1029,8 +1029,8 @@
     {
       "id": "group_b1skhung_neon",
       "title": {
-        "en": "DAG · B1sKhung_Neon💛",
-        "vi": "DAG · B1sKhung_Neon💛"
+        "en": "DAG · Neon💛",
+        "vi": "DAG · Neon💛"
       },
       "filterIds": [
         "b1s_locketvip_cyberpunk_skull_neon",
@@ -1060,8 +1060,8 @@
     {
       "id": "group_b1skhung_khac",
       "title": {
-        "en": "DAG · B1sKhung_Khac💛",
-        "vi": "DAG · B1sKhung_Khac💛"
+        "en": "DAG · Khac💛",
+        "vi": "DAG · Khac💛"
       },
       "filterIds": [
         "b1s_locketvip_banana_border",
@@ -1097,8 +1097,8 @@
     {
       "id": "group_photoboot_ghepdoi",
       "title": {
-        "en": "DAG · B1sPotoBot_GhepDoi💛",
-        "vi": "DAG · B1sPotoBot_GhepDoi💛"
+        "en": "DAG · GhepDoi💛",
+        "vi": "DAG · GhepDoi💛"
       },
       "filterIds": [
         "b1spotobot_ghepdoi_001",
@@ -1128,8 +1128,8 @@
     {
       "id": "group_photoboot_hanquoc",
       "title": {
-        "en": "DAG · B1sPotoBot_HanQuoc💛",
-        "vi": "DAG · B1sPotoBot_HanQuoc💛"
+        "en": "DAG · HanQuoc💛",
+        "vi": "DAG · HanQuoc💛"
       },
       "filterIds": [
         "b1spotobot_hanquoc_001",
@@ -1179,8 +1179,8 @@
     {
       "id": "group_photoboot_cute",
       "title": {
-        "en": "DAG · B1sPotoBot_Cute💛",
-        "vi": "DAG · B1sPotoBot_Cute💛"
+        "en": "DAG · Cute💛",
+        "vi": "DAG · Cute💛"
       },
       "filterIds": [
         "b1spotobot_cute_001",
@@ -1234,8 +1234,8 @@
     {
       "id": "group_photoboot_pastel",
       "title": {
-        "en": "DAG · B1sPotoBot_Pastel💛",
-        "vi": "DAG · B1sPotoBot_Pastel💛"
+        "en": "DAG · Pastel💛",
+        "vi": "DAG · Pastel💛"
       },
       "filterIds": [
         "b1spotobot_pastel_001",
@@ -1269,8 +1269,8 @@
     {
       "id": "group_photoboot_codien",
       "title": {
-        "en": "DAG · B1sPotoBot_CoDien💛",
-        "vi": "DAG · B1sPotoBot_CoDien💛"
+        "en": "DAG · CoDien💛",
+        "vi": "DAG · CoDien💛"
       },
       "filterIds": [
         "b1spotobot_codien_001",
@@ -1320,8 +1320,8 @@
     {
       "id": "group_photoboot_giangsinh",
       "title": {
-        "en": "DAG · B1sPotoBot_GiangSinh💛",
-        "vi": "DAG · B1sPotoBot_GiangSinh💛"
+        "en": "DAG · GiangSinh💛",
+        "vi": "DAG · GiangSinh💛"
       },
       "filterIds": [
         "b1spotobot_giangsinh_001",
@@ -1349,8 +1349,8 @@
     {
       "id": "group_photoboot_trend",
       "title": {
-        "en": "DAG · B1sPotoBot_Trend💛",
-        "vi": "DAG · B1sPotoBot_Trend💛"
+        "en": "DAG · Trend💛",
+        "vi": "DAG · Trend💛"
       },
       "filterIds": [
         "b1spotobot_trend_001",
@@ -1414,8 +1414,8 @@
     {
       "id": "group_photoboot_mauanh",
       "title": {
-        "en": "DAG · B1sPotoBot_MauAnh💛",
-        "vi": "DAG · B1sPotoBot_MauAnh💛"
+        "en": "DAG · MauAnh💛",
+        "vi": "DAG · MauAnh💛"
       },
       "filterIds": [
         "b1spotobot_mauanh_001",
@@ -1471,8 +1471,8 @@
     {
       "id": "group_photoboot_1o",
       "title": {
-        "en": "DAG · B1sPotoBot_1OAesthetic💛",
-        "vi": "DAG · B1sPotoBot_1OAesthetic💛"
+        "en": "DAG · 1OAesthetic💛",
+        "vi": "DAG · 1OAesthetic💛"
       },
       "filterIds": [
         "b1spotobot_1o_001",
@@ -1642,8 +1642,8 @@
     {
       "id": "group_photoboot_2o",
       "title": {
-        "en": "DAG · B1sPotoBot_2O💛",
-        "vi": "DAG · B1sPotoBot_2O💛"
+        "en": "DAG · 2O💛",
+        "vi": "DAG · 2O💛"
       },
       "filterIds": [
         "b1spotobot_2o_001",
@@ -1703,8 +1703,8 @@
     {
       "id": "group_photoboot_3o",
       "title": {
-        "en": "DAG · B1sPotoBot_3O💛",
-        "vi": "DAG · B1sPotoBot_3O💛"
+        "en": "DAG · 3O💛",
+        "vi": "DAG · 3O💛"
       },
       "filterIds": [
         "b1spotobot_3o_001",
@@ -1760,8 +1760,8 @@
     {
       "id": "group_photoboot_4o",
       "title": {
-        "en": "DAG · B1sPotoBot_4O💛",
-        "vi": "DAG · B1sPotoBot_4O💛"
+        "en": "DAG · 4O💛",
+        "vi": "DAG · 4O💛"
       },
       "filterIds": [
         "b1spotobot_4o_001",
@@ -1847,8 +1847,8 @@
     {
       "id": "group_photoboot_khac",
       "title": {
-        "en": "DAG · B1sPotoBot_Khac💛",
-        "vi": "DAG · B1sPotoBot_Khac💛"
+        "en": "DAG · Khac💛",
+        "vi": "DAG · Khac💛"
       },
       "filterIds": [
         "b1spotobot_khac_001"
